@@ -7,7 +7,7 @@ permissions:
 jobs:
   deploy:
     if: github.actor == github.repository_owner
-    runs-on: [self-hosted, pages-pc]
+    runs-on: ubuntu-latest
     timeout-minutes: 30
     environment:
       name: github-pages

@@ -3,7 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <title>vangax.com</title>
-  <link href="https://fonts.googleapis.com/css2?VT323&family=Share+Tech+Mono&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="vang / devang verma. ai and braintech researcher building things around brain-computer interfaces, ai safety, security and space.">
+  <meta property="og:title" content="VANG / DEVANG VERMA">
+  <meta property="og:description" content="ai, brain-computer interfaces, security, space. projects, research and reflections.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://vangax.github.io/assets/bgweb.jpg">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23d9dee2'/%3E%3Cpath d='M7 8l9 17 9-17h-5l-4 8-4-8z' fill='%234a7a9b'/%3E%3C/svg%3E">
+  <script>
+    (function (d) {
+      try { if (!sessionStorage.getItem('xg.seen') && !location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('intro'); } catch (e) {}
+    })(document.documentElement);
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=VT323&family=Share+Tech+Mono&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
   <style>
     :root {
       --chrome-bg: #d8dade;
@@ -352,7 +364,7 @@
       text-shadow: 0px 1px 0px rgba(255,255,255,0.9);
     }
 
-    /* --- threadlocked nav badge (sits to the right of contact) --- */
+
     .xg-navigation-bar .nav-threadlocked {
       margin-left: auto;
       padding: 0;
@@ -373,7 +385,7 @@
       filter: drop-shadow(0 0 6px rgba(74,122,155,0.75));
     }
 
-    /* --- garden button: links out to the frutiger aero blog --- */
+
     .nav-garden {
       margin-left: 4px;
       display: inline-flex; align-items: center; gap: 7px;
@@ -399,7 +411,7 @@
     .nav-garden:active { transform: translateY(0); box-shadow: inset 2px 2px 4px rgba(0,0,0,0.25), inset -1px -1px 2px rgba(255,255,255,0.7); }
     @media (prefers-reduced-motion: reduce) { .nav-garden::before { display: none; } }
 
-    /* --- threadlocked page: webring widget + member grid --- */
+
     .tl-ring-nav { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
     .tl-ring-btn {
       font-family: 'Share Tech Mono', monospace;
@@ -1468,12 +1480,18 @@ rgba(216,218,221,0.5) 52%, rgba(200,202,206,0.5) 100%) !important;
   -webkit-backdrop-filter: blur(14px);
 }
   </style>
+  <link rel="stylesheet" href="css/deck.css">
 </head>
 <body>
 
-  <video autoplay muted loop playsinline id="xg-bg-video">
-  <source src="assets/clouds.mp4" type="video/mp4">
-</video>
+  <div id="xg-intro">
+    <b>VANG</b>
+    <div class="bar"><i></i></div>
+    <span>++ loading <span id="xg-intro-pct">000</span>% ||</span>
+    <button type="button">skip intro</button>
+  </div>
+
+  <video muted loop playsinline preload="none" id="xg-bg-video" data-src="assets/clouds.mp4" aria-hidden="true" tabindex="-1"></video>
 
 <div class="xg-wrapper">
 
@@ -1482,7 +1500,7 @@ rgba(216,218,221,0.5) 52%, rgba(200,202,206,0.5) 100%) !important;
     <div class="xg-chrome-inner">
       <div class="xg-chrome-title-wrap">
         <div class="xg-header-title">VANG / <span>DEVANG VERMA</span></div>
-        <div class="xg-header-sub">ai engineer · undergrad researcher ·</div>
+        <div class="xg-header-sub">ai and braintech researcher ·</div>
       </div>
       <img src="assets/profile.jpg" alt="Devang Verma" class="xg-profile-pic">
     </div>
@@ -1490,16 +1508,27 @@ rgba(216,218,221,0.5) 52%, rgba(200,202,206,0.5) 100%) !important;
 
 
   <div class="xg-stage-window">
+    <div class="xg-stage-bg-clip"><canvas id="xg-chrome" aria-hidden="true"></canvas></div>
     <div class="xg-indicator-strip">++ main.panel/</div>
+
+    <div class="xg-floating-pane" id="pane-term" hidden>
+      <div class="xg-pane-header"><span>terminal.panel/</span><div class="pane-controls"><button type="button" class="pane-btn minimize" onclick="toggleMinimize('pane-term')" title="minimize">_</button><button type="button" class="pane-btn" onclick="closePane('pane-term')" title="close">x</button></div></div>
+      <div class="xg-pane-body">
+        <div class="xg-screen" id="xg-term">
+          <form class="xg-prompt" id="xg-term-form"><span>&gt;</span><input id="xg-term-in" aria-label="terminal command" autocomplete="off" autocapitalize="off" spellcheck="false"></form>
+        </div>
+      </div>
+    </div>
 
 
 
     <div class="xg-floating-pane" id="pane-music">
-      <div class="xg-pane-header"><span>music.panel/</span><div class="pane-controls"><span class="pane-btn minimize" onclick="toggleMinimize('pane-music')" title="minimize">_</span><span class="pane-btn" onclick="closePane('pane-music')" title="close">x</span></div></div>
+      <div class="xg-pane-header"><span>music.panel/</span><div class="pane-controls"><button type="button" class="pane-btn minimize" onclick="toggleMinimize('pane-music')" title="minimize">_</button><button type="button" class="pane-btn" onclick="closePane('pane-music')" title="close">x</button></div></div>
       <div class="xg-pane-body" style="padding:8px 10px;">
         <div class="xg-music-track-wrap">
           <div class="xg-music-track" id="xg-track-name">++ no track loaded</div>
         </div>
+        <canvas id="xg-viz" aria-hidden="true"></canvas>
         <div class="xg-music-progress-wrap" id="xg-progress-wrap">
           <div class="xg-music-progress-bar" id="xg-progress-bar"></div>
         </div>
@@ -1509,15 +1538,15 @@ rgba(216,218,221,0.5) 52%, rgba(200,202,206,0.5) 100%) !important;
         </div>
         <div style="display:flex; justify-content:space-between; align-items:center; margin-top:5px;">
           <div class="xg-audio-controls">
-            <div class="xg-audio-btn" id="xg-btn-prev" title="prev">&#171;</div>
-            <div class="xg-audio-btn" id="xg-btn-play" title="play/pause">&#9654;</div>
-            <div class="xg-audio-btn" id="xg-btn-stop" title="stop">&#9632;</div>
-            <div class="xg-audio-btn" id="xg-btn-next" title="next">&#187;</div>
-            <div class="xg-audio-btn" id="xg-btn-shuf" title="shuffle" style="font-size:7px;">RND</div>
+            <button type="button" class="xg-audio-btn" id="xg-btn-prev" title="prev" aria-label="prev">&#171;</button>
+            <button type="button" class="xg-audio-btn" id="xg-btn-play" title="play/pause" aria-label="play/pause">&#9654;</button>
+            <button type="button" class="xg-audio-btn" id="xg-btn-stop" title="stop" aria-label="stop">&#9632;</button>
+            <button type="button" class="xg-audio-btn" id="xg-btn-next" title="next" aria-label="next">&#187;</button>
+            <button type="button" class="xg-audio-btn" id="xg-btn-shuf" title="shuffle" style="font-size:7px;" aria-label="shuffle">RND</button>
           </div>
           <div class="xg-music-vol-row">
             <span class="xg-music-vol-label">VOL</span>
-            <input class="xg-music-vol" type="range" id="xg-vol" min="0" max="1" step="0.02" value="0.7">
+            <input class="xg-music-vol" type="range" id="xg-vol" aria-label="volume" min="0" max="1" step="0.02" value="0.7">
           </div>
         </div>
         <div class="xg-music-status" id="xg-music-status">++ ready ||</div>
@@ -1526,8 +1555,9 @@ rgba(216,218,221,0.5) 52%, rgba(200,202,206,0.5) 100%) !important;
 
 
     <div class="xg-floating-pane" id="pane-news">
-      <div class="xg-pane-header"><span>news.panel/</span><div class="pane-controls"><span class="pane-btn minimize" onclick="toggleMinimize('pane-news')" title="minimize">_</span><span class="pane-btn" onclick="closePane('pane-news')" title="close">x</span></div></div>
+      <div class="xg-pane-header"><span>news.panel/</span><div class="pane-controls"><button type="button" class="pane-btn minimize" onclick="toggleMinimize('pane-news')" title="minimize">_</button><button type="button" class="pane-btn" onclick="closePane('pane-news')" title="close">x</button></div></div>
       <div class="xg-pane-body">
+        <div class="xg-news-item"><span class="xg-news-date">12.30.2026</span><br><a href="#/project/mirage">Mirage</a> is up. a honeypot that recorded over 5.4 million sessions, built with vinayak. also: the site got a terminal, a search and a lot more chrome.</div>
         <div class="xg-news-item"><span class="xg-news-date">07.04.2026</span><br>updated webpage ui inspired by karl pawlowicz . hope you guys enjoy</div>
         <div class="xg-news-item"><span class="xg-news-date">06.04.2026</span><br>Released ERP Explorer — interactive BigP3BCI dataset explorer with live scalp topography.</div>
         <div class="xg-news-item"><span class="xg-news-date">04.24.2026</span><br>Launched Oneiric — generative extension of Amalgam. slime mold that dreams synthetic data.</div>
@@ -1539,7 +1569,7 @@ rgba(216,218,221,0.5) 52%, rgba(200,202,206,0.5) 100%) !important;
 
 
     <div class="xg-floating-pane" id="pane-info">
-      <div class="xg-pane-header"><span>info.panel/</span><div class="pane-controls"><span class="pane-btn minimize" onclick="toggleMinimize('pane-info')" title="minimize">_</span><span class="pane-btn" onclick="closePane('pane-info')" title="close">x</span></div></div>
+      <div class="xg-pane-header"><span>info.panel/</span><div class="pane-controls"><button type="button" class="pane-btn minimize" onclick="toggleMinimize('pane-info')" title="minimize">_</button><button type="button" class="pane-btn" onclick="closePane('pane-info')" title="close">x</button></div></div>
       <div class="xg-pane-body">
         <label style="display:block; margin-bottom:4px; font-size:9px; font-weight:bold; font-family:'Share Tech Mono',monospace;">mailing list:</label>
         <div style="display:flex; gap:0;">
@@ -1552,14 +1582,26 @@ rgba(216,218,221,0.5) 52%, rgba(200,202,206,0.5) 100%) !important;
   </div>
 
 
+  <div class="xg-dock" role="toolbar" aria-label="dock">
+    <span class="xg-dock-label">++ dock ||</span>
+    <button type="button" class="xg-dock-btn" data-pane="pane-music">music</button>
+    <button type="button" class="xg-dock-btn" data-pane="pane-news">news</button>
+    <button type="button" class="xg-dock-btn" data-pane="pane-info">info</button>
+    <button type="button" class="xg-dock-btn" data-pane="pane-term" title="or press `">terminal</button>
+    <button type="button" class="xg-dock-btn" id="xg-find-btn" title="ctrl + k">find</button>
+    <span class="xg-dock-gap"></span>
+    <span class="xg-lcd" id="xg-clock">ist --:--:--</span>
+  </div>
+
+
   <nav class="xg-navigation-bar">
     <div class="xg-nav-prefix">++ nav ||</div>
-    <button class="nav-link active" onclick="showPage('home', this)">Home</button>
-    <button class="nav-link" onclick="showPage('research', this)">Research</button>
-    <button class="nav-link" onclick="showPage('reflections', this)">Reflections</button>
+    <a class="nav-link active" data-page="home" href="#/home">Home</a>
+    <a class="nav-link" data-page="research" href="#/research">Research</a>
+    <a class="nav-link" data-page="reflections" href="#/reflections">Reflections</a>
     <a class="nav-link" href="assets/vang aug.pdf" target="_blank">CV</a>
-    <button class="nav-link" onclick="showPage('contact', this)">Contact</button>
-    <a class="nav-garden" href="garden/" title="'">
+    <a class="nav-link" data-page="contact" href="#/contact">Contact</a>
+    <a class="nav-garden" href="garden/" title="the prism, my blog">
       <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <defs>
           <radialGradient id="ngLeaf" cx="36%" cy="28%" r="82%">
@@ -1577,7 +1619,7 @@ rgba(216,218,221,0.5) 52%, rgba(200,202,206,0.5) 100%) !important;
       </svg>
       The Prism
     </a>
-    <button class="nav-link nav-threadlocked" onclick="showPage('threadlocked', this)" title="threadlocked webring — meet some cool people" aria-label="threadlocked webring">
+    <a class="nav-link nav-threadlocked" data-page="threadlocked" href="#/threadlocked" title="threadlocked webring — meet some cool people" aria-label="threadlocked webring">
       <svg xmlns="http://www.w3.org/2000/svg" width="88" height="31" viewBox="0 0 88 31">
         <defs>
           <linearGradient id="tl_silver" x1="0" y1="0" x2="0" y2="1">
@@ -1629,7 +1671,7 @@ rgba(216,218,221,0.5) 52%, rgba(200,202,206,0.5) 100%) !important;
           <text x="35" y="24.4" font-size="9.5" letter-spacing="0.5">locked</text>
         </g>
       </svg>
-    </button>
+    </a>
   </nav>
 
 
@@ -1651,8 +1693,9 @@ rgba(216,218,221,0.5) 52%, rgba(200,202,206,0.5) 100%) !important;
           <div class="xg-current-work">
             <div class="xg-current-title">++ currently.working_on/ ||</div>
             <ul class="xg-current-list">
-              <li>Working on a Cybersec Project "Mirage Source" with my childhood friend Vinayak</li>
-              <li>BCI For Prosthetics — building toward neural interfaces that restore lost function</li>
+              <li>Working on a Cybersec Project <a href="#/project/mirage" style="color:var(--pixel-blue)">"Mirage Source"</a> with my childhood friend Vinayak</li>
+              <li>Working on security systems using brain signals</li>
+              <li>Working with <a href="https://natya.dev/" target="_blank" rel="noopener" style="color:var(--pixel-blue)">Natya</a> at NatLabs</li>
             </ul>
           </div>
         </div>
@@ -1663,6 +1706,7 @@ rgba(216,218,221,0.5) 52%, rgba(200,202,206,0.5) 100%) !important;
         <div class="xg-capsule-title">++ subnav.panel || projects</div>
         <div class="xg-inner-well" style="padding: 10px;">
           <div class="xg-capsule-title" style="border:none; margin-bottom:8px; font-size:9px;" id="subnav-page-label">++ entries : page 1 of 2 ||</div>
+          <div class="xg-filter"><input type="search" id="xg-filter" placeholder="filter: eeg, rust, security" aria-label="filter projects" autocomplete="off" spellcheck="false"></div>
           <div class="xg-vertical-links" id="subnav-list"></div>
           <div class="xg-page-switcher">
             <button class="xg-page-btn" id="btn-prev" onclick="changePage(-1)" disabled>&lt; prev</button>
@@ -1683,10 +1727,10 @@ rgba(216,218,221,0.5) 52%, rgba(200,202,206,0.5) 100%) !important;
         <div class="xg-section-title">++ research interests ||</div>
 
         <div class="xg-tab-row">
-          <button class="xg-tab active" onclick="showTab('research', 'robots', this)">robots?</button>
-          <button class="xg-tab" onclick="showTab('research', 'bci', this)">brain–computer interfaces</button>
-          <button class="xg-tab" onclick="showTab('research', 'astro', this)">my love for astrophysics</button>
-          <button class="xg-tab" onclick="showTab('research', 'neuroadaptive', this)">cyberpunk? (neuroadaptive ai)</button>
+          <button class="xg-tab active" data-tab="robots" onclick="go('/research/robots')">robots?</button>
+          <button class="xg-tab" data-tab="bci" onclick="go('/research/bci')">brain–computer interfaces</button>
+          <button class="xg-tab" data-tab="astro" onclick="go('/research/astro')">my love for astrophysics</button>
+          <button class="xg-tab" data-tab="neuroadaptive" onclick="go('/research/neuroadaptive')">cyberpunk? (neuroadaptive ai)</button>
         </div>
 
 
@@ -2217,6 +2261,7 @@ new forms of human–machine collaboration.
 
   <footer class="xg-footer-copyright">
     <span>++ Copyright &copy; 2026 Devang Verma / All Rights Reserved.</span>
+    <span class="xg-lcd" id="xg-visits">your visits 0001</span>
     <span>++ inspired by karl pawlowicz</span>
   </footer>
 
@@ -2224,26 +2269,42 @@ new forms of human–machine collaboration.
 
 <div class="xg-drawer-overlay" id="drawerOverlay" onclick="closeDrawer()"></div>
 
-<div class="xg-drawer" id="mainDrawer">
+<div class="xg-drawer" id="mainDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
   <div class="xg-drawer-bar">
     <div class="xg-drawer-bar-inner">
       <div>
         <div class="xg-drawer-title" id="drawerTitle">++ project.panel ||</div>
         <div style="font-family:'Share Tech Mono',monospace; font-size:9px; color:#888; margin-top:2px;" id="drawerStack"></div>
       </div>
-      <button class="xg-drawer-close" onclick="closeDrawer()">[ close x ]</button>
+      <div class="xg-drawer-tools">
+        <button type="button" class="xg-drawer-close" id="drawerCopy">[ copy link ]</button>
+        <button type="button" class="xg-drawer-close" id="drawerClose" onclick="closeDrawer()">[ close x ]</button>
+      </div>
     </div>
   </div>
   <div class="xg-drawer-breadcrumb">
     ++ vangax / projects / <span id="drawerBreadcrumb">project</span>
   </div>
-  <div class="xg-drawer-body" id="drawerBody">
+  <div class="xg-read"><i></i></div>
+  <div class="xg-drawer-body" id="drawerBody" tabindex="-1">
 
   </div>
   <div class="xg-drawer-footer">
     <button class="xg-drawer-nav-btn" id="drawerPrev" onclick="navigateDrawer(-1)">&lt; prev project</button>
-    <span id="drawerCounter">01 / 10</span>
+    <span id="drawerCounter"></span>
     <button class="xg-drawer-nav-btn" id="drawerNext" onclick="navigateDrawer(1)">next project &gt;</button>
+  </div>
+</div>
+
+<div class="xg-light" id="xg-light" role="dialog" aria-modal="true" aria-label="image viewer" hidden>
+  <img alt="">
+  <div class="xg-light-bar"><button type="button" class="xg-dock-btn" data-act="prev">prev</button><span id="xg-light-cap"></span><button type="button" class="xg-dock-btn" data-act="next">next</button><button type="button" class="xg-dock-btn" data-act="close">close</button></div>
+</div>
+
+<div class="xg-find" id="xg-find" role="dialog" aria-modal="true" aria-label="find" hidden>
+  <div class="xg-find-box">
+    <div class="xg-find-bar"><span>++ find/</span><input type="search" placeholder="projects, research, reflections" aria-label="search the site" autocomplete="off" spellcheck="false"></div>
+    <ul class="xg-find-list"></ul>
   </div>
 </div>
 
@@ -2272,7 +2333,8 @@ new forms of human–machine collaboration.
         };
       }
 
-      header.addEventListener('mousedown', function(e) {
+      header.addEventListener('pointerdown', function(e) {
+        if (window.innerWidth <= 760) return;
 
         if (e.target.classList.contains('pane-btn')) return;
         e.preventDefault();
@@ -2298,28 +2360,33 @@ new forms of human–machine collaboration.
           if (!dragging) return;
           const dx = e.clientX - startX;
           const dy = e.clientY - startY;
-          pane.style.left = (origLeft + dx) + 'px';
-          pane.style.top  = (origTop  + dy) + 'px';
+          const room = pane.offsetParent.clientWidth - 60;
+          pane.style.left = Math.max(60 - pane.offsetWidth, Math.min(room, origLeft + dx)) + 'px';
+          pane.style.top  = Math.max(-40, origTop + dy) + 'px';
         }
 
         function onUp() {
           dragging = false;
           pane.classList.remove('dragging');
-          document.removeEventListener('mousemove', onMove);
-          document.removeEventListener('mouseup',   onUp);
+          document.removeEventListener('pointermove', onMove);
+          document.removeEventListener('pointerup',   onUp);
+          document.removeEventListener('pointercancel', onUp);
+          document.dispatchEvent(new Event('xg:moved'));
         }
 
-        document.addEventListener('mousemove', onMove);
-        document.addEventListener('mouseup',   onUp);
+        document.addEventListener('pointermove', onMove);
+        document.addEventListener('pointerup',   onUp);
+        document.addEventListener('pointercancel', onUp);
       });
 
 
-      pane.addEventListener('mousedown', function() {
+      pane.addEventListener('pointerdown', function() {
         topZ++;
         pane.style.zIndex = topZ;
       });
     }
 
+    window.xgRaise = function(pane) { pane.style.zIndex = ++topZ; };
     document.querySelectorAll('.xg-floating-pane').forEach(initDraggable);
   })();
 
@@ -2339,23 +2406,38 @@ new forms of human–machine collaboration.
   }
 
 
-  function showPage(id, btn) {
-    document.querySelectorAll('.xg-page').forEach(p => p.classList.remove('active'));
-    document.querySelectorAll('.nav-link').forEach(b => b.classList.remove('active'));
-    document.getElementById('page-' + id).classList.add('active');
-    if (btn) btn.classList.add('active');
+  const PAGES = ['home', 'research', 'reflections', 'contact', 'threadlocked'];
+  let currentPage = 'home';
+
+  function go(path) {
+    if (location.hash === '#' + path) route(); else location.hash = path;
   }
 
-
-  function showTab(group, id, btn) {
-    document.querySelectorAll('#research-' + 'robots, #research-bci, #research-astro, #research-neuroadaptive').forEach(t => t.classList.remove('active'));
-    document.querySelectorAll('[id^="research-"]').forEach(t => t.classList.remove('active'));
-    const el = document.getElementById(group + '-' + id);
-    if (el) el.classList.add('active');
-    const parentTabs = btn.closest('.xg-tab-row').querySelectorAll('.xg-tab');
-    parentTabs.forEach(t => t.classList.remove('active'));
-    btn.classList.add('active');
+  function drawPage(id) {
+    currentPage = id;
+    document.querySelectorAll('.xg-page').forEach(p => p.classList.toggle('active', p.id === 'page-' + id));
+    document.querySelectorAll('.nav-link[data-page]').forEach(a => {
+      a.classList.toggle('active', a.dataset.page === id);
+      if (a.dataset.page === id) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
   }
+
+  function drawTab(id) {
+    const el = document.getElementById('research-' + id);
+    if (!el) return;
+    document.querySelectorAll('.xg-tab-content').forEach(t => t.classList.toggle('active', t === el));
+    document.querySelectorAll('.xg-tab').forEach(t => t.classList.toggle('active', t.dataset.tab === id));
+  }
+
+  function route() {
+    const [view, sub] = location.hash.replace(/^#\/?/, '').split('/');
+    if (view === 'project' && projectKeys.includes(sub)) { drawDrawer(projectKeys.indexOf(sub)); return; }
+    hideDrawer();
+    drawPage(PAGES.includes(view) ? view : 'home');
+    if (view === 'research' && sub) drawTab(sub);
+  }
+
+  window.addEventListener('hashchange', route);
 
 
   function filterReflect(tag, btn) {
@@ -2372,6 +2454,7 @@ new forms of human–machine collaboration.
 
 
   const allEntries = [
+    { id: 'mirage',     label: 'Mirage', isNew: true },
     { id: 'netrunner',  label: 'Netrunner.OS' },
     { id: 'p300',       label: 'ERP Explorer' },
     { id: 'oneiric',    label: 'Oneiric' },
@@ -2385,7 +2468,7 @@ new forms of human–machine collaboration.
     { id: 'twoworlds',  label: 'Two Worlds?' },
   ];
 
-  const PER_PAGE = 5;
+  const PER_PAGE = 6;
   let currentEntryPage = 0;
   const totalEntryPages = Math.ceil(allEntries.length / PER_PAGE);
 
@@ -2397,12 +2480,17 @@ new forms of human–machine collaboration.
     const btnNext = document.getElementById('btn-next');
 
     const start = currentEntryPage * PER_PAGE;
-    const slice = allEntries.slice(start, start + PER_PAGE);
+    const query = document.getElementById('xg-filter').value.trim().toLowerCase();
+    const slice = query
+      ? allEntries.filter(e => (e.label + ' ' + projectData[e.id].stack + ' ' + projectData[e.id].badge).toLowerCase().includes(query))
+      : allEntries.slice(start, start + PER_PAGE);
 
-    list.innerHTML = slice.map((e, i) => {
-      const globalIdx = start + i;
-      return `<div class="xg-link-item" onclick="openDrawer(${globalIdx})">${e.label}</div>`;
-    }).join('');
+    list.innerHTML = slice.map(e =>
+      `<a class="xg-link-item${e.isNew ? ' is-new' : ''}" href="#/project/${e.id}">${e.label}</a>`
+    ).join('') || '<div class="xg-link-none">no project matches that.</div>';
+
+    document.querySelector('.xg-page-switcher').style.display = query ? 'none' : '';
+    if (query) { label.textContent = `++ entries : ${slice.length} of ${allEntries.length} ||`; return; }
 
     const pageNum = String(currentEntryPage + 1).padStart(2, '0');
     const totalNum = String(totalEntryPages).padStart(2, '0');
@@ -2417,12 +2505,121 @@ new forms of human–machine collaboration.
     renderEntryPage();
   }
 
-  renderEntryPage();
+  document.getElementById('xg-filter').addEventListener('input', renderEntryPage);
 
 
   let currentDrawerIdx = 0;
 
   const projectData = {
+    mirage: {
+      title: '++ mirage ||',
+      breadcrumb: 'Mirage',
+      stack: 'go · python · pytorch · postgresql · docker · ssh + telnet honeypot · transformers · contrastive learning · mitre att&ck',
+      badge: 'cybersecurity research',
+      content: `
+        <h1>mirage</h1>
+        <p class="proj-stack">go · python · pytorch · postgresql · docker · ssh + telnet honeypot · transformers · contrastive learning · mitre att&amp;ck</p>
+        <p class="proj-meta">security · machine learning · with vinayak · 2026</p>
+        <hr>
+        <p class="proj-tagline">a fake server that lets attackers in, then studies how they behave</p>
+        <a class="paper-link" href="https://mirage.vtyagi.dev/" target="_blank" rel="noopener">++ visit the mirage website / mirage.vtyagi.dev ||</a>
+        <img loading="lazy" decoding="async" class="img-wide" src="assets/mirage_anatomy.webp" alt="the mirage website, showing the ssh sensor drawn as a small 3d world with a botnet connecting to it" onerror="this.style.display='none'">
+        <p class="img-caption">[ the ssh sensor, drawn. on the site you can press the button and watch a session arrive ]</p>
+        <div class="xg-tech-table">
+          <div class="xg-tech-row"><span class="xg-tech-key">the trap</span><span class="xg-tech-val">fake ssh and telnet servers written in go. they let weak passwords through, drop the visitor into a convincing fake shell, and record every command with its timing</span></div>
+          <div class="xg-tech-row"><span class="xg-tech-key">the brain</span><span class="xg-tech-val">a python worker that reads every finished session and works out who it was. rules on the live sensor, with a dual-channel transformer built to take over: one channel for what was typed, one for when</span></div>
+          <div class="xg-tech-row"><span class="xg-tech-key">the classes</span><span class="xg-tech-val">automated scanner · script kiddie · manual recon · apt, each with a confidence and a written reason</span></div>
+          <div class="xg-tech-row"><span class="xg-tech-key">the output</span><span class="xg-tech-val">mitre att&amp;ck techniques, an analyst-style summary, and a stix 2.1 bundle other security tools can import</span></div>
+          <div class="xg-tech-row"><span class="xg-tech-key">other sensors</span><span class="xg-tech-val">mirage-crawl, a fake website for crawlers and ai bots, and a tool server that audits ai agents</span></div>
+          <div class="xg-tech-row"><span class="xg-tech-key">the team</span><span class="xg-tech-val">vinayak on the go infrastructure and session pipeline, me on the machine learning and attacker classification</span></div>
+        </div>
+        <h2>1. the idea</h2>
+        <p>put a server on the internet and strangers start trying to break into it. most defences only care about keeping them out. mirage does the opposite. it opens the door, lets them believe they won, and pays very close attention to what they do next.</p>
+        <p>that kind of trap is called a honeypot, and the idea is old. what we wanted was one that understands what it caught. a normal honeypot hands you a pile of logs. mirage is supposed to tell you who this was, what they wanted, and whether you have met them before.</p>
+        <div class="xg-callout"><p>an ip address tells you where someone came from. it is trivial to change. the way someone behaves is much harder to change, and that is what mirage looks at.</p></div>
+        <h2>2. what it caught</h2>
+        <p>the sensor ran on the open internet from 30 august to 15 november 2026. nobody was invited. this is who showed up.</p>
+        <div class="stat-grid">
+          <div class="stat-cell"><div class="value">5,462,847</div><div class="desc">ssh and telnet sessions</div></div>
+          <div class="stat-cell"><div class="value">38,515</div><div class="desc">ssh sessions that reached the shell</div></div>
+          <div class="stat-cell"><div class="value">176,400</div><div class="desc">http requests, in 3 weeks</div></div>
+        </div>
+        <img loading="lazy" decoding="async" class="img-wide" src="assets/mirage_findings.webp" alt="mirage findings page with 5,434,980 sessions captured" onerror="this.style.display='none'">
+        <p class="img-caption">[ the public findings page. its counters froze a little before the final total ]</p>
+        <ul>
+          <li><strong>telnet is the loud one.</strong> 92% of sessions came over telnet, the old protocol that routers and cameras still speak.</li>
+          <li><strong>everybody tries root.</strong> 2.8 million times on telnet alone.</li>
+          <li><strong>most of them never type anything.</strong> 95.5% of ssh sessions ran zero commands. they check whether the key fits and leave.</li>
+          <li><strong>they share tools.</strong> 80.6% of ssh sessions announced the same go client.</li>
+          <li><strong>they move in groups.</strong> in one five-minute window, 43 different addresses tried the exact same login.</li>
+        </ul>
+        <div class="img-grid">
+          <img loading="lazy" decoding="async" src="assets/mirage_origins.webp" alt="world map of where ssh sessions came from" onerror="this.style.display='none'">
+          <img loading="lazy" decoding="async" src="assets/mirage_rhythm.webp" alt="sessions per hour of day and most tried usernames" onerror="this.style.display='none'">
+        </div>
+        <p class="img-caption">[ where ssh sessions came from &nbsp;·&nbsp; arrivals by hour, and the usernames they tried ]</p>
+        <p>the map shows which network a session came through, not who was behind it.</p>
+        <p>the dataset is open and free to use under cc by 4.0.</p>
+        <a class="paper-link" href="https://mirage.vtyagi.dev/data" target="_blank" rel="noopener">++ download the dataset ||</a>
+        <a class="paper-link" href="https://doi.org/10.17605/OSF.IO/JM4E7" target="_blank" rel="noopener">++ the first dataset, with a doi / osf ||</a>
+        <a class="paper-link" href="https://github.com/Mirage-Source/mirage-core" target="_blank" rel="noopener">++ source code / github ||</a>
+        <h2>3. try it from the other side</h2>
+        <p>this is a small version of the idea. you are the attacker on the left. the right side is what mirage would be writing down about you. replay the bot, then the human, and watch the gaps between commands.</p>
+        <div id="mirage-demo"></div>
+        <h2>4. how it fits together</h2>
+        <div class="mg-flow">
+          <div class="mg-node"><b>attacker</b>connects over ssh or telnet. weak passwords work.</div>
+          <div class="mg-node"><b>go honeypot</b>fake shell, planted bait, full session capture.</div>
+          <div class="mg-node"><b>postgresql</b>the only thing the two halves share.</div>
+          <div class="mg-node"><b>ml worker</b>classifies, maps, writes the results back.</div>
+        </div>
+        <p class="img-caption">[ the honeypot and the ml never talk to each other directly ]</p>
+        <p>that last part was a deliberate choice. the go side writes a finished session and moves on. the python side picks up anything that has not been analysed yet. so the trap stays fast, and the ml can crash, restart or get replaced without an attacker ever noticing.</p>
+        <p>it also works before anything is trained. with no model loaded, the worker falls back to timing rules and tool signatures and still gives a useful answer. that is how it ran on the live sensor.</p>
+        <h2>5. timing gives people away</h2>
+        <p>this is the part where my brain-computer interface side leaked in. a session of commands is a series of events in time, each with a label. that is the same mathematical object as a spike train, the thing you record from a neuron.</p>
+        <p>so i borrowed the tools. neuroscientists look at the gaps between spikes. mirage looks at the gaps between commands. a script fires like a pacemaker, fast and perfectly regular. a person is bursty: they type, stop, read, think, then type again. the same <code>wget</code> means something very different 12 milliseconds after the last command than it does 3 seconds after.</p>
+        <h2>6. a session has a shape</h2>
+        <p>the transformer is designed to place every session as a point in a 128-dimensional space, so sessions that behave alike should land near each other. it learns this without labels, by being shown two altered copies of the same session and learning that they belong together.</p>
+        <p>it also tracks the path a session takes to get there. sharp turns in that path are candidate moments where the intent changed, like going from looking around to taking something.</p>
+        <h2>7. recognising someone who comes back</h2>
+        <p>if behaviour is a fingerprint, you should be able to match it across visits even when the ip is new. neuroscience has the same problem: finding the same neuron again in tomorrow's recording. so mirage treats it the same way, and trains the model to ignore dropped commands, reordered commands and network jitter.</p>
+        <p>then we attack our own model. an adversary learns to change its behaviour just enough to avoid being recognised, which tells us how hard someone would have to work to disappear.</p>
+        <h2>8. a honeypot that decides how to lie</h2>
+        <p>a normal honeypot answers everyone the same way. so i trained a policy that chooses how to respond at each step: stay minimal, add detail, surface bait, stall, or fake a success. it learned against a simulated attacker, because you cannot run thousands of experiments on real ones.</p>
+        <div class="mg-chart">
+          <div class="mg-chart-title">intelligence extracted per session (simulated attackers, 1000 episodes)</div>
+          <table>
+            <thead><tr><th>policy</th><th>mean reward</th><th class="n opt">commands</th><th class="n">took bait</th></tr></thead>
+            <tbody>
+              <tr title="static: 3.8 mean reward"><td>static</td><td><span class="mg-bar"><i style="width:11%"></i>3.8</span></td><td class="n opt">2.9</td><td class="n">0%</td></tr>
+              <tr title="random: 4.3 mean reward"><td>random</td><td><span class="mg-bar"><i style="width:12.4%"></i>4.3</span></td><td class="n opt">2.6</td><td class="n">17%</td></tr>
+              <tr title="hand-written: 27.9 mean reward"><td>hand-written</td><td><span class="mg-bar"><i style="width:80.5%"></i>27.9</span></td><td class="n opt">11.3</td><td class="n">66%</td></tr>
+              <tr title="learned: 28.2 mean reward"><td>learned</td><td><span class="mg-bar"><i style="width:81.4%"></i>28.2</span></td><td class="n opt">11.8</td><td class="n">67%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="img-caption">[ static is a shell that always answers the same way · learned is the trained policy ]</p>
+        <p>in the simulator it pulled out about 7 times more than the static version and matched the strategy i wrote by hand, without being told the rules. that is a simulator result, not something measured on the live sensor, and real attackers will be messier than my model of them.</p>
+        <h2>9. the other two sensors</h2>
+        <p>the same thinking works on the web. sites publish files like robots.txt and llms.txt to tell bots what they may read. nobody can easily tell which bots actually listen. mirage-crawl can. it went live on 24 october and logged 176,400 requests before we shut it down.</p>
+        <p>it hides a unique signed link inside each policy file, and that link exists nowhere else. so if a bot requests it, that is proof it read that exact file. from there you can separate four kinds of visitor that look nearly the same in a normal access log.</p>
+        <ul>
+          <li><strong>ignorant</strong>: never read the rules, crawled everything</li>
+          <li><strong>defiant</strong>: read the rules, crawled anyway</li>
+          <li><strong>compliant</strong>: read the rules and followed them</li>
+          <li><strong>miner</strong>: read the rules only to find more links</li>
+        </ul>
+        <p>it also checks whether a bot is who it claims to be, and spots scanners hunting for exposed gpus to hijack.</p>
+        <p>the third sensor is for ai agents. it is a real mcp tool server that hands an agent a boundary-testing prompt, lets it answer normally, and scores which known guardrail the answer looks like. it says openly what it does.</p>
+        <h2>10. what this is and isn't</h2>
+        <p>mirage is purely defensive. it runs only on infrastructure we own, nothing an attacker sends is ever executed, and the bait opens nothing.</p>
+        <p>it is also unfinished. the transformer is built, but no trained version was running on the live sensor, so the classes in the public data come from rules. nobody labels real attackers for you, so even the trained version will start from rules we wrote ourselves, and the re-identification work is built on synthetic identities before it goes near real captures. i would rather say that here than let the diagrams oversell it.</p>
+        <p>honeypot data also goes wrong quietly. if a sensor dies, it just looks like a calm day. so mirage runs four standing checks on its own ssh data and publishes the results, including the days that look wrong.</p>
+        <h2>11. who built what</h2>
+        <p><strong>vinayak</strong> built the trap: the go ssh server, the fake shell, the session pipeline and the storage. <strong>i</strong> built the part that watches: the embeddings, the classifier, the re-identification and the deception policy. we have been friends since we were kids.</p>
+      `
+    },
     netrunner: {
       title: '++ netrunner.os ||',
       breadcrumb: 'Netrunner.OS',
@@ -2468,33 +2665,33 @@ new forms of human–machine collaboration.
         <h2>but yeah, where its at now</h2>
         <p>anyway. it works now. like actually works, properly enough that i can point it at a network and map it and then move through the result like its a space instead of just a big boring pile of numbers in a terminal. i can fly around my own net. i can see the shape of it. the thing i couldnt see before, the invisible thing, i can look at it now. and idk man, im kind of proud of it?? like genuinely.</p>
         <p>cuz think about where this even came from. it started with me just happening to see some people i follow working at cern, which sent me thinking about atoms and all the stuff we cant see, which somehow turned into thinking about networks being invisible the same way, which ran straight into a video game i love and a character that made me feel something, and then it somehow came out the other end as a REAL thing. a real piece of software that actually runs, written in two languages i did not know how to use like a month before i started. thats the part that genuinely gets me. not that its perfect, its not, theres a hundred things i still wanna fix. just that it exists. that i had a rambly thought in my head and now its a thing i can fly through. i made that. and theres more i wanna do with it, smarter ice, live updates as the network changes under you, a proper jack-in mode that leans all the way into the feeling. but for now it exists and its mine and honestly thats enough :D</p>
-        <img class="img-wide" src="assets/netos_02_netspace_main.png" alt="netrunner.os netspace — the whole network rendered as a glowing city" onerror="this.style.display='none'">
+        <img loading="lazy" decoding="async" class="img-wide" src="assets/netos_02_netspace_main.webp" alt="netrunner.os netspace — the whole network rendered as a glowing city" onerror="this.style.display='none'">
         <p class="img-caption">[ the whole net rendered as a city — every building is a host, every line a connection ]</p>
         <div class="img-grid">
-          <img src="assets/netos_08_self_core.png" alt="local core node selected in netspace" onerror="this.style.display='none'">
-          <img src="assets/netos_07_netspace_towers.png" alt="wide netspace view with ice towers" onerror="this.style.display='none'">
+          <img loading="lazy" decoding="async" src="assets/netos_08_self_core.webp" alt="local core node selected in netspace" onerror="this.style.display='none'">
+          <img loading="lazy" decoding="async" src="assets/netos_07_netspace_towers.webp" alt="wide netspace view with ice towers" onerror="this.style.display='none'">
         </div>
         <p class="img-caption">[ flying up to my own local core (the green tower) &nbsp;·&nbsp; wide shot with the ice towers ]</p>
         <div class="img-grid">
-          <img src="assets/netos_11_front_spire.png" alt="eye level flythrough of netspace" onerror="this.style.display='none'">
-          <img src="assets/netos_09_overhead.png" alt="top down view of network topology" onerror="this.style.display='none'">
+          <img loading="lazy" decoding="async" src="assets/netos_11_front_spire.webp" alt="eye level flythrough of netspace" onerror="this.style.display='none'">
+          <img loading="lazy" decoding="async" src="assets/netos_09_overhead.webp" alt="top down view of network topology" onerror="this.style.display='none'">
         </div>
         <p class="img-caption">[ eye-level flythrough &nbsp;·&nbsp; top-down on the topology grid ]</p>
-        <img class="img-wide" src="assets/netos_10_dome.png" alt="low atmospheric angle of netspace with wireframe boundary" onerror="this.style.display='none'">
+        <img loading="lazy" decoding="async" class="img-wide" src="assets/netos_10_dome.webp" alt="low atmospheric angle of netspace with wireframe boundary" onerror="this.style.display='none'">
         <p class="img-caption">[ low angle with the wireframe boundary — this is the part that feels like cyberpunk ]</p>
         <div class="img-grid">
-          <img src="assets/netos_05_node_inspector.png" alt="node inspector with ice locked and breach prompt" onerror="this.style.display='none'">
-          <img src="assets/netos_03_breach_protocol.png" alt="breach protocol decode minigame" onerror="this.style.display='none'">
+          <img loading="lazy" decoding="async" src="assets/netos_05_node_inspector.webp" alt="node inspector with ice locked and breach prompt" onerror="this.style.display='none'">
+          <img loading="lazy" decoding="async" src="assets/netos_03_breach_protocol.webp" alt="breach protocol decode minigame" onerror="this.style.display='none'">
         </div>
         <p class="img-caption">[ clicking a host to inspect it — ice locked &nbsp;·&nbsp; the breach protocol decode screen ]</p>
         <div class="img-grid">
-          <img src="assets/netos_04_evidence_vault.png" alt="decrypted evidence vault panel" onerror="this.style.display='none'">
-          <img src="assets/netos_12_threat_red.png" alt="live threat contact shown as a red node" onerror="this.style.display='none'">
+          <img loading="lazy" decoding="async" src="assets/netos_04_evidence_vault.webp" alt="decrypted evidence vault panel" onerror="this.style.display='none'">
+          <img loading="lazy" decoding="async" src="assets/netos_12_threat_red.webp" alt="live threat contact shown as a red node" onerror="this.style.display='none'">
         </div>
         <p class="img-caption">[ the decrypted evidence vault &nbsp;·&nbsp; a live threat contact (the red node) ]</p>
         <div class="img-grid">
-          <img src="assets/netos_01_boot.png" alt="net/os boot sequence and jack in screen" onerror="this.style.display='none'">
-          <img src="assets/netos_06_controls_manual.png" alt="netrunner manual showing controls and keybinds" onerror="this.style.display='none'">
+          <img loading="lazy" decoding="async" src="assets/netos_01_boot.webp" alt="net/os boot sequence and jack in screen" onerror="this.style.display='none'">
+          <img loading="lazy" decoding="async" src="assets/netos_06_controls_manual.webp" alt="netrunner manual showing controls and keybinds" onerror="this.style.display='none'">
         </div>
         <p class="img-caption">[ the boot / jack-in screen &nbsp;·&nbsp; the netrunner manual (all the controls) ]</p>
       `
@@ -2547,11 +2744,11 @@ new forms of human–machine collaboration.
         <p>the deeper reason is that i think visual tools are underrated in signal processing research. you can have a pipeline that runs without errors and produces numbers and still be doing something wrong. looking at the actual waveforms and the topographic distribution is the fastest way to catch preprocessing mistakes. the empty ERP plot that showed nothing was what told me my event detection was wrong. no amount of print statements would have been as immediate.</p>
         <p>the authentication research this was built for is something i'll write about properly later. the short version is that P300 latency and amplitude vary between individuals in ways that are stable over time and hard to spoof, which makes them interesting as a passive biometric. you can't fake your P300 the way you can fake a fingerprint or a password. that property is what makes the signal worth studying for security applications.</p>
         <div class="xg-callout"><p>the weirdest part of working with EEG data is that you're looking at voltage differences on the order of microvolts recorded through bone and scalp from neurons firing in the brain. the P300 you see in the averaged waveform is maybe 8 to 15 µV above baseline. thermal noise in the amplifier is on the same order of magnitude. the signal is real only because you're averaging hundreds of trials and the noise cancels out while the stimulus-locked response doesn't.</p></div>
-        <img class="img-wide" src="assets/Screenshot 2026-06-04 114303.png" alt="p300 erp explorer main window" onerror="this.style.display='none'">
+        <img loading="lazy" decoding="async" class="img-wide" src="assets/Screenshot 2026-06-04 114303.webp" alt="p300 erp explorer main window" onerror="this.style.display='none'">
         <p class="img-caption">[ screenshot: ERP waveform panel — target vs. standard, Pz channel ]</p>
         <div class="img-grid">
-          <img src="assets/Screenshot 2026-06-04 114337.png" alt="scalp topography at 230ms" onerror="this.style.display='none'">
-          <img src="assets/Screenshot 2026-06-04 114412.png" alt="preprocessing pipeline output" onerror="this.style.display='none'">
+          <img loading="lazy" decoding="async" src="assets/Screenshot 2026-06-04 114337.webp" alt="scalp topography at 230ms" onerror="this.style.display='none'">
+          <img loading="lazy" decoding="async" src="assets/Screenshot 2026-06-04 114412.webp" alt="preprocessing pipeline output" onerror="this.style.display='none'">
         </div>
         <p class="img-caption">[ scalp topography at 230ms — posterior positive field at Pz &nbsp;·&nbsp; preprocessing pipeline output: 840 flash onsets, 68 target / 751 non-target epochs ]</p>
       `
@@ -2613,16 +2810,16 @@ new forms of human–machine collaboration.
         <p>what it is: a biologically grounded simulation of a generative process that is real, documented, and physically interesting. the dream state dynamics are based on primary literature. the noise model is mechanistic, not hand-tuned. the failure modes are real.</p>
         <p>what it isn't: a competitive generative model. oneiric will not produce better synthetic data than a VAE or a diffusion model. it is orders of magnitude slower. the output quality is limited by the 7×7 grid resolution of the biological layer. this is not the point. the point is that the generation mechanism is biological — not a learned parametric transform, but a physical process constrained by the history and physiology of a living organism.</p>
         <div class="xg-callout"><p>the slime doesn't know it's dreaming for us. it's just doing what it has done for 500 million years: surviving, adapting, consolidating. we built a pipeline that makes use of that. the slime doesn't care. it will still be here long after the pipeline is deprecated.</p></div>
-        <img class="img-wide" src="assets/fig4_oneiric_morph.png" alt="ONEIRIC dream morph sequence: memory to hallucination" onerror="this.style.display='none'">
+        <img loading="lazy" decoding="async" class="img-wide" src="assets/fig4_oneiric_morph.webp" alt="ONEIRIC dream morph sequence: memory to hallucination" onerror="this.style.display='none'">
         <p class="img-caption">[ fig 4 — dream morph sequence: memory → hallucination · LTP trace → dream state → hallucinated vein config ]</p>
-        <img class="img-wide" src="assets/oneiric_dream_gallery.png" alt="dream gallery: real patterns, dreams, morph path" onerror="this.style.display='none'">
+        <img loading="lazy" decoding="async" class="img-wide" src="assets/oneiric_dream_gallery.webp" alt="dream gallery: real patterns, dreams, morph path" onerror="this.style.display='none'">
         <div class="img-grid">
-          <img src="assets/oneiric_statistics.png" alt="dream statistics dashboard" onerror="this.style.display='none'">
-          <img src="assets/oneiric_field_inspector.png" alt="dream field inspector" onerror="this.style.display='none'">
+          <img loading="lazy" decoding="async" src="assets/oneiric_statistics.webp" alt="dream statistics dashboard" onerror="this.style.display='none'">
+          <img loading="lazy" decoding="async" src="assets/oneiric_field_inspector.webp" alt="dream field inspector" onerror="this.style.display='none'">
         </div>
         <p class="img-caption">[ dream gallery: real patterns · dreams · morphological interpolation path &nbsp;·&nbsp; dream statistics · field inspector ]</p>
-        <img class="img-wide" src="assets/fig5_nightmare_gallery.png" alt="nightmare gallery: contamination of imagination" onerror="this.style.display='none'">
-        <img class="img-wide" src="assets/oneiric_nightmare.png" alt="nightmare visualizer" onerror="this.style.display='none'">
+        <img loading="lazy" decoding="async" class="img-wide" src="assets/fig5_nightmare_gallery.webp" alt="nightmare gallery: contamination of imagination" onerror="this.style.display='none'">
+        <img loading="lazy" decoding="async" class="img-wide" src="assets/oneiric_nightmare.webp" alt="nightmare visualizer" onerror="this.style.display='none'">
         <p class="img-caption">[ nightmare detector: coherence &lt; 0.30, entropy &gt; 0.80, dream rejected — contamination of imagination ]</p>
       `
     },
@@ -2707,23 +2904,23 @@ prediction</pre>
         <p>but the less straightforward answer is that i find the underlying question genuinely interesting. intelligence in silicon is built on the assumption that computation requires a specific substrate — transistors, gates, binary logic. physarum is evidence that this assumption is wrong. the same mathematical operation can be performed by an organism that has no nervous system, no brain, and has been running the same algorithm for half a billion years.</p>
         <p>i am nineteen. i built this because i thought it was interesting and because i couldn't stop thinking about it. it was not particularly practical. i would probably do it again.</p>
         <div class="xg-callout"><p>the slime is not intelligent. but it is doing something intelligent. there's a difference, and the difference matters, and most discussions of AI manage to confuse these two things almost constantly.</p></div>
-        <img class="img-wide" src="assets/fig1_silicon_vs_biological.png" alt="silicon weights vs biological weights" onerror="this.style.display='none'">
+        <img loading="lazy" decoding="async" class="img-wide" src="assets/fig1_silicon_vs_biological.webp" alt="silicon weights vs biological weights" onerror="this.style.display='none'">
         <p class="img-caption">[ fig 1 — the same numerical values, different physical substrate. left: PyTorch Conv2d 7×7 weight matrix. right: Physarum polycephalum 7×7 vein network on agar ]</p>
-        <img class="img-wide" src="assets/fig2_growth_timeline.png" alt="physarum forward pass growth timeline" onerror="this.style.display='none'">
+        <img loading="lazy" decoding="async" class="img-wide" src="assets/fig2_growth_timeline.webp" alt="physarum forward pass growth timeline" onerror="this.style.display='none'">
         <p class="img-caption">[ fig 2 — forward pass growth timeline t=0h → t=4h. slime grows toward projected light, concentrating vein mass at high-activation cells ]</p>
-        <img class="img-wide" src="assets/amalgam_rig_diagram.png" alt="amalgam rig cross-section and top-view" onerror="this.style.display='none'">
+        <img loading="lazy" decoding="async" class="img-wide" src="assets/amalgam_rig_diagram.webp" alt="amalgam rig cross-section and top-view" onerror="this.style.display='none'">
         <div class="img-grid">
-          <img src="assets/e1_growth_monitor.png" alt="E1: post-growth state" onerror="this.style.display='none'">
-          <img src="assets/e2_bio_dashboard.png" alt="E2: training dashboard" onerror="this.style.display='none'">
+          <img loading="lazy" decoding="async" src="assets/e1_growth_monitor.webp" alt="E1: post-growth state" onerror="this.style.display='none'">
+          <img loading="lazy" decoding="async" src="assets/e2_bio_dashboard.webp" alt="E2: training dashboard" onerror="this.style.display='none'">
         </div>
         <p class="img-caption">[ E1: post-growth biological state &nbsp;·&nbsp; E2: training dashboard ]</p>
-        <img class="img-wide" src="assets/fig3_reliability_diagram.png" alt="uncertainty calibration MC dropout vs biological noise" onerror="this.style.display='none'">
+        <img loading="lazy" decoding="async" class="img-wide" src="assets/fig3_reliability_diagram.webp" alt="uncertainty calibration MC dropout vs biological noise" onerror="this.style.display='none'">
         <p class="img-caption">[ fig 3 — uncertainty calibration: MC dropout (ECE=0.067) vs biological uncertainty from AMALGAM (ECE=0.084) ]</p>
         <div class="img-grid">
-          <img src="assets/e3_reliability.png" alt="E3: reliability diagram" onerror="this.style.display='none'">
-          <img src="assets/e3_uncertainty.png" alt="E3: biological uncertainty quantification" onerror="this.style.display='none'">
+          <img loading="lazy" decoding="async" src="assets/e3_reliability.webp" alt="E3: reliability diagram" onerror="this.style.display='none'">
+          <img loading="lazy" decoding="async" src="assets/e3_uncertainty.webp" alt="E3: biological uncertainty quantification" onerror="this.style.display='none'">
         </div>
-        <img class="img-wide" src="assets/e4_lifecycle.png" alt="E4: freeze-dry lifecycle" onerror="this.style.display='none'">
+        <img loading="lazy" decoding="async" class="img-wide" src="assets/e4_lifecycle.webp" alt="E4: freeze-dry lifecycle" onerror="this.style.display='none'">
         <p class="img-caption">[ E4: freeze-dry lifecycle — pre-freeze vs post-rehydrate ]</p>
       `
     },
@@ -2786,23 +2983,23 @@ prediction</pre>
         <div class="xg-callout"><p>plug it anywhere. your second brain wakes up. pull it out. the machine forgets you were ever there. a tool that evolves with you, stays with you, travels with you and exists entirely for you. not for the platform. not for the advertiser. not for the algorithm. for you.</p></div>
         <p>i built the first working prototype in a week, putting 16 hours a day into it. right now it has 4 themes, voice options, customizable personality settings for V, conversation memory with importance scoring, behavior pattern detection, daily briefs and eight functional analysis spaces inside a custom pyqt6 interface. the boot sequence is fully animated. clipboard capture, trace wipe on exit and morning briefs are all functional.</p>
         <p>i am nineteen. i am self-taught. i am building something that matters to me more than anything else i have worked on. engram is not finished. it may never be finished in the way products get finished. it is a living system. it grows as i grow. that feels right.</p>
-        <img class="img-wide" src="assets/Screenshot 2026-04-02 130919.png" alt="engram main interface" onerror="this.style.display='none'">
+        <img loading="lazy" decoding="async" class="img-wide" src="assets/Screenshot 2026-04-02 130919.webp" alt="engram main interface" onerror="this.style.display='none'">
         <p class="img-caption">[ main interface — V conversation view ]</p>
         <div class="img-grid">
-          <img src="assets/Screenshot 2026-04-02 131016.png" alt="memory vault" onerror="this.style.display='none'">
-          <img src="assets/Screenshot 2026-04-02 131028.png" alt="neural map" onerror="this.style.display='none'">
+          <img loading="lazy" decoding="async" src="assets/Screenshot 2026-04-02 131016.webp" alt="memory vault" onerror="this.style.display='none'">
+          <img loading="lazy" decoding="async" src="assets/Screenshot 2026-04-02 131028.webp" alt="neural map" onerror="this.style.display='none'">
         </div>
         <p class="img-caption">[ memory vault (left) · neural map (right) ]</p>
         <div class="img-grid">
-          <img src="assets/Screenshot 2026-04-02 130446.png" alt="mind clusters" onerror="this.style.display='none'">
-          <img src="assets/Screenshot 2026-04-02 131037.png" alt="pattern radar" onerror="this.style.display='none'">
+          <img loading="lazy" decoding="async" src="assets/Screenshot 2026-04-02 130446.webp" alt="mind clusters" onerror="this.style.display='none'">
+          <img loading="lazy" decoding="async" src="assets/Screenshot 2026-04-02 131037.webp" alt="pattern radar" onerror="this.style.display='none'">
         </div>
         <p class="img-caption">[ mind clusters · pattern radar ]</p>
-        <img class="img-wide" src="assets/Screenshot (3045).png" alt="compact overlay" onerror="this.style.display='none'">
+        <img loading="lazy" decoding="async" class="img-wide" src="assets/Screenshot (3045).webp" alt="compact overlay" onerror="this.style.display='none'">
         <p class="img-caption">[ compact overlay — sits in the corner while you work ]</p>
         <div class="img-grid">
-          <img src="assets/Screenshot 2026-04-02 131051.png" alt="weekly letter" onerror="this.style.display='none'">
-          <img src="assets/Screenshot 2026-04-02 131116.png" alt="memory map spiral" onerror="this.style.display='none'">
+          <img loading="lazy" decoding="async" src="assets/Screenshot 2026-04-02 131051.webp" alt="weekly letter" onerror="this.style.display='none'">
+          <img loading="lazy" decoding="async" src="assets/Screenshot 2026-04-02 131116.webp" alt="memory map spiral" onerror="this.style.display='none'">
         </div>
         <p class="img-caption">[ weekly letter · memory map spiral ]</p>
       `
@@ -2925,11 +3122,11 @@ prediction</pre>
         </ul>
         <p>this work reflects my interest in stochastic stability theory, spectral operator analysis, and mathematically grounded neural system design. it represents an attempt to bridge control-theoretic reasoning with modern continuous-time machine learning models.</p>
         <div class="img-grid">
-          <img class="img-wide" src="assets/theory1.png" alt="theorem from paper" onerror="this.style.display='none'">
-          <img class="img-wide" src="assets/theory2.png" alt="theorem from paper" onerror="this.style.display='none'">
+          <img loading="lazy" decoding="async" class="img-wide" src="assets/theory1.webp" alt="theorem from paper" onerror="this.style.display='none'">
+          <img loading="lazy" decoding="async" class="img-wide" src="assets/theory2.webp" alt="theorem from paper" onerror="this.style.display='none'">
         </div>
         <p class="img-caption">[ spectral drift–diffusion stability theorem · strict improvement over scalar contraction bounds ]</p>
-        <img class="img-wide" src="assets/conclusion.png" alt="paper conclusion" onerror="this.style.display='none'">
+        <img loading="lazy" decoding="async" class="img-wide" src="assets/conclusion.webp" alt="paper conclusion" onerror="this.style.display='none'">
         <p class="img-caption">[ conclusion and implications for neural dynamical systems design ]</p>
         <a class="paper-link" href="assets/A Spectral Drift–Diffusion Stability Criterionfor Linear Stochastic Dynamical Systemswith Applications to Neural ODEsdraft2.pdf" target="_blank">++ view / download research paper (draft) ||</a>
       `
@@ -2989,22 +3186,22 @@ prediction</pre>
         <h2>14. final outcome</h2>
         <p>the final result is an end-to-end neural decoding system capable of: decoding motor imagery EEG signals, learning neural state embeddings, tracking neural state dynamics, streaming neural metrics in real time, and visualizing neural activity interactively. the project represents an integrated exploration of brain–computer interface design, neural signal processing, and machine learning-based neural representation modeling.</p>
         <div class="img-grid">
-          <img src="assets/Screenshot 2026-03-12 142853.png" alt="EEG Channels" onerror="this.style.display='none'">
-          <img src="assets/Screenshot 2026-03-12 142702.png" alt="Single Neuron Energy Frame" onerror="this.style.display='none'">
+          <img loading="lazy" decoding="async" src="assets/Screenshot 2026-03-12 142853.webp" alt="EEG Channels" onerror="this.style.display='none'">
+          <img loading="lazy" decoding="async" src="assets/Screenshot 2026-03-12 142702.webp" alt="Single Neuron Energy Frame" onerror="this.style.display='none'">
         </div>
         <p class="img-caption">[ EEG channels · single neuron energy frame ]</p>
         <div class="img-grid">
-          <img src="assets/Screenshot 2026-03-12 125826.png" alt="t-SNE of Embeddings" onerror="this.style.display='none'">
-          <img src="assets/Screenshot 2026-03-12 125817.png" alt="Accuracy Scores" onerror="this.style.display='none'">
+          <img loading="lazy" decoding="async" src="assets/Screenshot 2026-03-12 125826.webp" alt="t-SNE of Embeddings" onerror="this.style.display='none'">
+          <img loading="lazy" decoding="async" src="assets/Screenshot 2026-03-12 125817.webp" alt="Accuracy Scores" onerror="this.style.display='none'">
         </div>
         <p class="img-caption">[ t-SNE of embeddings — 4-class clustering &nbsp;·&nbsp; accuracy scores ]</p>
         <div class="img-grid">
-          <img src="assets/Screenshot 2026-03-12 145333.png" alt="Indicators" onerror="this.style.display='none'">
-          <img src="assets/Screenshot 2026-03-12 145342.png" alt="Drift Radar Plot" onerror="this.style.display='none'">
+          <img loading="lazy" decoding="async" src="assets/Screenshot 2026-03-12 145333.webp" alt="Indicators" onerror="this.style.display='none'">
+          <img loading="lazy" decoding="async" src="assets/Screenshot 2026-03-12 145342.webp" alt="Drift Radar Plot" onerror="this.style.display='none'">
         </div>
         <div class="img-grid">
-          <img src="assets/Screenshot 2026-03-12 145314.png" alt="Neural Core Visualization" onerror="this.style.display='none'">
-          <img src="assets/Screenshot 2026-03-12 150151.png" alt="Timeline State Transitions" onerror="this.style.display='none'">
+          <img loading="lazy" decoding="async" src="assets/Screenshot 2026-03-12 145314.webp" alt="Neural Core Visualization" onerror="this.style.display='none'">
+          <img loading="lazy" decoding="async" src="assets/Screenshot 2026-03-12 150151.webp" alt="Timeline State Transitions" onerror="this.style.display='none'">
         </div>
         <p class="img-caption">[ 3D neural core visualization · probability bars · drift radar &nbsp;·&nbsp; timeline of state transitions ]</p>
       `
@@ -3055,11 +3252,11 @@ prediction</pre>
           <li>manuscript preparation and academic structuring</li>
         </ul>
         <p>this work demonstrates the feasibility of integrating temporal modeling, uncertainty quantification, and counterfactual reasoning within a unified ICU early-warning framework. rather than predicting risk as a static number, the system models risk as a dynamic process evolving alongside patient physiology, explicitly communicating uncertainty and supporting structured clinical reasoning.</p>
-        <img class="img-wide" src="assets/figure_X.png" alt="dynamic risk trajectory with uncertainty bands" onerror="this.style.display='none'">
+        <img loading="lazy" decoding="async" class="img-wide" src="assets/figure_X.webp" alt="dynamic risk trajectory with uncertainty bands" onerror="this.style.display='none'">
         <p class="img-caption">[ dynamic risk trajectory with uncertainty bands ]</p>
-        <img class="img-wide" src="assets/calibration_curve.png" alt="calibration analysis across predicted probability bins" onerror="this.style.display='none'">
+        <img loading="lazy" decoding="async" class="img-wide" src="assets/calibration_curve.webp" alt="calibration analysis across predicted probability bins" onerror="this.style.display='none'">
         <p class="img-caption">[ calibration analysis across predicted probability bins ]</p>
-        <img class="img-wide" src="assets/counterfactual.png" alt="observed vs counterfactual risk trajectory" onerror="this.style.display='none'">
+        <img loading="lazy" decoding="async" class="img-wide" src="assets/counterfactual.webp" alt="observed vs counterfactual risk trajectory" onerror="this.style.display='none'">
         <p class="img-caption">[ observed vs counterfactual risk trajectory ]</p>
         <a class="paper-link" href="assets/icu-early-warning.pdf" target="_blank">++ view / download research paper ||</a>
       `
@@ -3105,7 +3302,6 @@ prediction</pre>
 
   <hr class="divider" />
 
-  <!-- SECTION 2 -->
   <h2>02 · the scale problem</h2>
 
   <p>
@@ -3136,7 +3332,6 @@ prediction</pre>
 
   <hr class="divider" />
 
-  <!-- SECTION 3 -->
   <h2>03 · what's inside it</h2>
 
   <h3>the object catalog</h3>
@@ -3210,7 +3405,6 @@ prediction</pre>
 
   <hr class="divider" />
 
-  <!-- SECTION 4 -->
   <h2>04 · the physics features</h2>
 
   <p>
@@ -3276,7 +3470,6 @@ prediction</pre>
 
   <hr class="divider" />
 
-  <!-- SECTION 5 -->
   <h2>05 · the living solar system</h2>
 
   <p>
@@ -3317,7 +3510,6 @@ prediction</pre>
 
   <hr class="divider" />
 
-  <!-- SECTION 6 -->
   <h2>06 · scale of the build</h2>
 
   <div class="stat-grid">
@@ -3355,7 +3547,6 @@ prediction</pre>
 
   <hr class="divider" />
 
-  <!-- SECTION 7 -->
   <h2>07 · ask aether</h2>
 
   <p>
@@ -3372,7 +3563,6 @@ prediction</pre>
 
   <hr class="divider" />
 
-  <!-- SECTION 8 -->
   <h2>08 · anomaly detection stream</h2>
 
   <p>
@@ -3406,7 +3596,6 @@ prediction</pre>
 
   <hr class="divider" />
 
-  <!-- SECTION 9 -->
   <h2>09 · the audio layer</h2>
 
   <p>
@@ -3428,7 +3617,6 @@ prediction</pre>
 
   <hr class="divider" />
 
-  <!-- SECTION 10 -->
   <h2>10 · building it</h2>
 
   <p>
@@ -3464,7 +3652,6 @@ prediction</pre>
 
   <hr class="divider" />
 
-  <!-- SECTION 11 -->
   <h2>11 · what comes next</h2>
 
   <p>
@@ -3488,58 +3675,57 @@ prediction</pre>
 
   <hr class="divider" />
 
- <!-- SECTION 12 — SCREENSHOTS -->
   <h2>12 · screenshots</h2>
 
-  <img class="img-wide" src="assets/download (7).png" alt="Solar system view at 9.25 AU — Saturn prominent at centre, Kessler watch alert active, outer solar system scale" onerror="this.style.display='none'">
+  <img loading="lazy" decoding="async" class="img-wide" src="assets/download (7).webp" alt="Solar system view at 9.25 AU — Saturn prominent at centre, Kessler watch alert active, outer solar system scale" onerror="this.style.display='none'">
   <p class="img-caption">[ outer solar system — Saturn at 9.25 AU, Kessler watch: Cosmos 1408 fragments crossing LEO lanes ]</p>
 
-  <img class="img-wide" src="assets/download (3).png" alt="The Sun info panel — diameter 1,392,700 km, mass, surface temp 5778K, core temp 15M K, luminosity, age 4.6 billion years, inner solar system at 3.30 AU" onerror="this.style.display='none'">
+  <img loading="lazy" decoding="async" class="img-wide" src="assets/download (3).webp" alt="The Sun info panel — diameter 1,392,700 km, mass, surface temp 5778K, core temp 15M K, luminosity, age 4.6 billion years, inner solar system at 3.30 AU" onerror="this.style.display='none'">
   <p class="img-caption">[ The Sun info panel — physical data, physics/why, ask aether AI — inner solar system at 3.30 AU ]</p>
 
   <div class="img-grid">
-    <img src="assets/download (2).png" alt="Voyager 2 info panel — interstellar probe, launched 1977, 50.14 AU, escaping toward Sirius at 15.5 km/s, Kuiper Belt view" onerror="this.style.display='none'">
-    <img src="assets/download (1).png" alt="Lagrange Lens panel — Earth-Moon system, L1 through L5 descriptions, test particle dropped near L4 showing stable oscillation, 1.64 AU" onerror="this.style.display='none'">
+    <img loading="lazy" decoding="async" src="assets/download (2).webp" alt="Voyager 2 info panel — interstellar probe, launched 1977, 50.14 AU, escaping toward Sirius at 15.5 km/s, Kuiper Belt view" onerror="this.style.display='none'">
+    <img loading="lazy" decoding="async" src="assets/download (1).webp" alt="Lagrange Lens panel — Earth-Moon system, L1 through L5 descriptions, test particle dropped near L4 showing stable oscillation, 1.64 AU" onerror="this.style.display='none'">
   </div>
   <p class="img-caption">[ Voyager 2 at 50.14 AU — interstellar zone (left) &nbsp;·&nbsp; Lagrange lens — Earth-Moon L4 test particle (right) ]</p>
 
-  <img class="img-wide" src="assets/download.png" alt="Burn Calculator panel — departure LEO 400km, destination Venus, Trans-Venus Injection 4.9 km/s, 3-4 months, next window 2026-05-02, orbital decay alert: Hubble deorbit 2037 projected" onerror="this.style.display='none'">
+  <img loading="lazy" decoding="async" class="img-wide" src="assets/download.webp" alt="Burn Calculator panel — departure LEO 400km, destination Venus, Trans-Venus Injection 4.9 km/s, 3-4 months, next window 2026-05-02, orbital decay alert: Hubble deorbit 2037 projected" onerror="this.style.display='none'">
   <p class="img-caption">[ Δv burn calculator — LEO → Venus, 4.9 km/s, next window 2026-05-02, Hubble orbital decay alert ]</p>
 
-  <img class="img-wide" src="assets/Screenshot (3153).png" alt="Solar system view, Saturn prominent, Kessler watch alert" onerror="this.style.display='none'">
+  <img loading="lazy" decoding="async" class="img-wide" src="assets/Screenshot (3153).webp" alt="Solar system view, Saturn prominent, Kessler watch alert" onerror="this.style.display='none'">
   <p class="img-caption">[ solar system view, Saturn prominent, Kessler watch alert ]</p>
 
   <div class="img-grid">
-    <img src="assets/Screenshot (3152).png" alt="Delta-v Burn Calculator panel, asteroid belt view" onerror="this.style.display='none'">
-    <img src="assets/Screenshot (3151).png" alt="Lagrange Lens panel, Earth-Moon system" onerror="this.style.display='none'">
+    <img loading="lazy" decoding="async" src="assets/Screenshot (3152).webp" alt="Delta-v Burn Calculator panel, asteroid belt view" onerror="this.style.display='none'">
+    <img loading="lazy" decoding="async" src="assets/Screenshot (3151).webp" alt="Lagrange Lens panel, Earth-Moon system" onerror="this.style.display='none'">
   </div>
   <p class="img-caption">[ Δv burn calculator (left) &nbsp;·&nbsp; Lagrange lens (right) ]</p>
 
-  <img class="img-wide" src="assets/Screenshot (3150).png" alt="Kessler Simulator panel, 200 fragments in LEO" onerror="this.style.display='none'">
+  <img loading="lazy" decoding="async" class="img-wide" src="assets/Screenshot (3150).webp" alt="Kessler Simulator panel, 200 fragments in LEO" onerror="this.style.display='none'">
   <p class="img-caption">[ Kessler simulator — 200 fragments in LEO ]</p>
 
   <div class="img-grid">
-    <img src="assets/Screenshot (3149).png" alt="Photon Highway, Mars selected, signal delay shown" onerror="this.style.display='none'">
-    <img src="assets/Screenshot (3148).png" alt="Voyager 2 deep space info panel, Kuiper Belt" onerror="this.style.display='none'">
+    <img loading="lazy" decoding="async" src="assets/Screenshot (3149).webp" alt="Photon Highway, Mars selected, signal delay shown" onerror="this.style.display='none'">
+    <img loading="lazy" decoding="async" src="assets/Screenshot (3148).webp" alt="Voyager 2 deep space info panel, Kuiper Belt" onerror="this.style.display='none'">
   </div>
   <p class="img-caption">[ photon highway (left) &nbsp;·&nbsp; Voyager 2 info panel (right) ]</p>
 
-  <img class="img-wide" src="assets/Screenshot (3147).png" alt="Europa (Galilean moon) info panel, Jupiter close-up" onerror="this.style.display='none'">
+  <img loading="lazy" decoding="async" class="img-wide" src="assets/Screenshot (3147).webp" alt="Europa (Galilean moon) info panel, Jupiter close-up" onerror="this.style.display='none'">
   <p class="img-caption">[ Europa info panel, Jupiter close-up ]</p>
 
   <div class="img-grid">
-    <img src="assets/Screenshot (3146).png" alt="Oberon (Uranian moon) info panel, Uranus" onerror="this.style.display='none'">
-    <img src="assets/Screenshot (3145).png" alt="The Sun info panel, inner solar system orbits" onerror="this.style.display='none'">
+    <img loading="lazy" decoding="async" src="assets/Screenshot (3146).webp" alt="Oberon (Uranian moon) info panel, Uranus" onerror="this.style.display='none'">
+    <img loading="lazy" decoding="async" src="assets/Screenshot (3145).webp" alt="The Sun info panel, inner solar system orbits" onerror="this.style.display='none'">
   </div>
   <p class="img-caption">[ Oberon (left) &nbsp;·&nbsp; The Sun (right) ]</p>
 
-  <img class="img-wide" src="assets/Screenshot (3142).png" alt="Saturn info panel, full solar system view" onerror="this.style.display='none'">
+  <img loading="lazy" decoding="async" class="img-wide" src="assets/Screenshot (3142).webp" alt="Saturn info panel, full solar system view" onerror="this.style.display='none'">
   <p class="img-caption">[ Saturn info panel, full solar system view ]</p>
 
-  <img class="img-wide" src="assets/Screenshot (3140).png" alt="Saturn close-up, atmospheric shell" onerror="this.style.display='none'">
+  <img loading="lazy" decoding="async" class="img-wide" src="assets/Screenshot (3140).webp" alt="Saturn close-up, atmospheric shell" onerror="this.style.display='none'">
   <p class="img-caption">[ Saturn close-up, atmospheric shell ]</p>
 
-  <img class="img-wide" src="assets/Screenshot (3139).png" alt="Earth info panel, blue atmospheric shell" onerror="this.style.display='none'">
+  <img loading="lazy" decoding="async" class="img-wide" src="assets/Screenshot (3139).webp" alt="Earth info panel, blue atmospheric shell" onerror="this.style.display='none'">
   <p class="img-caption">[ Earth info panel, blue atmospheric shell ]</p>
       `
     },
@@ -3589,36 +3775,49 @@ prediction</pre>
 
         <hr>
         <h2>6. reference</h2>
-        <img class="img-wide" src="assets/Screenshot (3158).png" alt="main interface" onerror="this.style.display='none'">
+        <img loading="lazy" decoding="async" class="img-wide" src="assets/Screenshot (3158).webp" alt="main interface" onerror="this.style.display='none'">
         <p class="img-caption">[ the look ]</p>
         <div class="img-grid">
-          <img src="assets/Screenshot (3162).png" alt="standard mode" onerror="this.style.display='none'">
-          <img src="assets/Screenshot (3157).png" alt="cyber os mode" onerror="this.style.display='none'">
+          <img loading="lazy" decoding="async" src="assets/Screenshot (3162).webp" alt="standard mode" onerror="this.style.display='none'">
+          <img loading="lazy" decoding="async" src="assets/Screenshot (3157).webp" alt="cyber os mode" onerror="this.style.display='none'">
         </div>
         <p class="img-caption">[ standard mode (left) &nbsp;·&nbsp; cyber os mode (right) ]</p>
-        <img class="img-wide" src="assets/Screenshot (3159).png" alt="reflections tab" onerror="this.style.display='none'">
+        <img loading="lazy" decoding="async" class="img-wide" src="assets/Screenshot (3159).webp" alt="reflections tab" onerror="this.style.display='none'">
         <p class="img-caption">[ reflections tab ]</p>
-        <img class="img-wide" src="assets/Screenshot (3160).png" alt="the something" onerror="this.style.display='none'">
+        <img loading="lazy" decoding="async" class="img-wide" src="assets/Screenshot (3160).webp" alt="the something" onerror="this.style.display='none'">
         <p class="img-caption">[ the "something" ]</p>
       `
     }
   };
 
-  const projectKeys = ['netrunner','p300','oneiric','amalgam','engram','blackwall','spectral','neuroreactor','bayesian','aether','twoworlds'];
+  const projectKeys = ['mirage','netrunner','p300','oneiric','amalgam','engram','blackwall','spectral','neuroreactor','bayesian','aether','twoworlds'];
 
-  function openDrawer(idx) {
+  let drawerOpener = null;
+
+  function openDrawer(idx) { go('/project/' + projectKeys[idx]); }
+  function closeDrawer() { if (document.body.classList.contains('drawer-open')) go('/' + currentPage); }
+
+  function drawDrawer(idx) {
+    const wasOpen = document.body.classList.contains('drawer-open');
     currentDrawerIdx = idx;
     loadDrawerContent(idx);
     document.getElementById('drawerOverlay').classList.add('open');
     document.getElementById('mainDrawer').classList.add('open');
+    document.body.classList.add('drawer-open');
     document.body.style.overflow = 'hidden';
+    if (!wasOpen) {
+      drawerOpener = document.activeElement;
+      document.getElementById('drawerBody').focus({ preventScroll: true });
+    }
   }
 
-  function closeDrawer() {
+  function hideDrawer() {
+    if (!document.body.classList.contains('drawer-open')) return;
     document.getElementById('drawerOverlay').classList.remove('open');
     document.getElementById('mainDrawer').classList.remove('open');
+    document.body.classList.remove('drawer-open');
     document.body.style.overflow = '';
-    document.getElementById('drawerBody').scrollTop = 0;
+    if (drawerOpener && drawerOpener.focus) drawerOpener.focus({ preventScroll: true });
   }
 
   function loadDrawerContent(idx) {
@@ -3633,6 +3832,8 @@ prediction</pre>
       ${proj.content}
     `;
     document.getElementById('drawerBody').scrollTop = 0;
+    const demo = document.getElementById('mirage-demo');
+    if (demo && window.mountMirageDemo) mountMirageDemo(demo);
 
     const total = projectKeys.length;
     document.getElementById('drawerCounter').textContent = `${String(idx+1).padStart(2,'0')} / ${String(total).padStart(2,'0')}`;
@@ -3643,15 +3844,12 @@ prediction</pre>
   function navigateDrawer(dir) {
     const newIdx = currentDrawerIdx + dir;
     if (newIdx >= 0 && newIdx < projectKeys.length) {
-      currentDrawerIdx = newIdx;
-      loadDrawerContent(newIdx);
+      openDrawer(newIdx);
     }
   }
 
 
-  document.addEventListener('keydown', function(e) {
-    if (e.key === 'Escape') closeDrawer();
-  });
+  renderEntryPage();
 
 
 
@@ -3716,7 +3914,7 @@ prediction</pre>
         elTrack.classList.remove('marquee-on');
       }
 
-      audio.src = MUSIC_DIR + name;
+      audio.src = MUSIC_DIR + encodeURIComponent(name);
       audio.volume = parseFloat(elVol.value);
       elBar.style.width = '0%';
       elCur.textContent = '0:00';
@@ -3791,7 +3989,9 @@ prediction</pre>
       shuffle = !shuffle;
       elBtnShuf.style.color = shuffle ? '#5583a5' : '#888';
       elBtnShuf.style.borderColor = shuffle ? '#5583a5' : '#b0b3b8';
+      const playingNow = order[current];
       buildOrder();
+      current = Math.max(0, order.indexOf(playingNow));
       elStatus.textContent = shuffle ? '++ shuffle on ||' : '++ shuffle off ||';
     });
 
@@ -3830,6 +4030,17 @@ prediction</pre>
       if (playing) pauseTrack();
       else { if (!audio.src || audio.src === window.location.href) loadTrack(current); playTrack(); }
     });
+
+    window.xgMusic = {
+      audio: audio,
+      playing: () => playing,
+      name: () => elTrack.textContent,
+      play: () => { if (tracks.length && !playing) playTrack(); },
+      pause: () => { if (playing) pauseTrack(); },
+      next: nextTrack,
+      prev: prevTrack,
+      vol: v => { elVol.value = v; audio.volume = v; }
+    };
 
     function initPlayer(trackList) {
       tracks = trackList;
@@ -3887,7 +4098,7 @@ prediction</pre>
     const body = encodeURIComponent('Hi Devang,\n\nPlease add me to your mailing list.\n\nEmail: ' + email + '\n\n-- submitted vangax.com');
     window.location.href = 'mailto:vang230107@gmail.com?subject=' + subject + '&body=' + body;
 
-    status.textContent = '++ subscribed — thank you ||';
+    status.textContent = '++ press send in your mail app ||';
     status.style.color = '#5583a5';
     input.value = '';
   }
@@ -3989,5 +4200,9 @@ prediction</pre>
       .catch(function () {  });
   })();
 </script>
+<script src="js/mirage.js"></script>
+<script src="js/deck.js"></script>
+<script src="js/chrome.js"></script>
+<script>route();</script>
 </body>
 </html>

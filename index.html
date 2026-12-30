@@ -365,27 +365,6 @@
     }
 
 
-    .xg-navigation-bar .nav-threadlocked {
-      margin-left: auto;
-      padding: 0;
-      line-height: 0;
-      border: none;
-      border-radius: 4px;
-      background: none;
-      cursor: pointer;
-      transition: filter 0.12s, transform 0.08s;
-    }
-    .xg-navigation-bar .nav-threadlocked svg { display: block; width: 88px; height: 31px; }
-    .xg-navigation-bar .nav-threadlocked::after { content: none; }
-    .xg-navigation-bar .nav-threadlocked:hover {
-      filter: drop-shadow(0 0 5px rgba(74,122,155,0.55));
-      transform: translateY(-1px);
-    }
-    .xg-navigation-bar .nav-threadlocked.active {
-      filter: drop-shadow(0 0 6px rgba(74,122,155,0.75));
-    }
-
-
     .nav-garden {
       margin-left: 4px;
       display: inline-flex; align-items: center; gap: 7px;
@@ -410,63 +389,6 @@
     .nav-garden:hover { transform: translateY(-1px); color: #15803d; filter: drop-shadow(0 0 6px rgba(84,173,95,0.65)); }
     .nav-garden:active { transform: translateY(0); box-shadow: inset 2px 2px 4px rgba(0,0,0,0.25), inset -1px -1px 2px rgba(255,255,255,0.7); }
     @media (prefers-reduced-motion: reduce) { .nav-garden::before { display: none; } }
-
-
-    .tl-ring-nav { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
-    .tl-ring-btn {
-      font-family: 'Share Tech Mono', monospace;
-      font-size: 11px; text-transform: uppercase; letter-spacing: 1px;
-      text-decoration: none; color: var(--text-main);
-      padding: 5px 13px; border-radius: 3px;
-      background: linear-gradient(180deg, #f8f8fa 0%, #dcdfe2 52%, #c8cbd0 100%);
-      border: 1px solid; border-color: #ffffff #8a8e94 #8a8e94 #ffffff;
-      box-shadow: inset 1px 1px 0 rgba(255,255,255,0.9), 1px 1px 0 rgba(0,0,0,0.2);
-      transition: color 0.1s;
-    }
-    .tl-ring-btn:hover { color: var(--pixel-blue); }
-    .tl-ring-btn:active { box-shadow: inset 2px 2px 4px rgba(0,0,0,0.3); }
-    .tl-ring-rand { color: #4a7a9b; font-weight: 700; }
-
-    .tl-meta {
-      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
-      gap: 6px; font-family: 'Share Tech Mono', monospace; font-size: 10px;
-      color: #7d828a; margin-bottom: 12px;
-    }
-    .tl-meta a { color: var(--pixel-blue); text-decoration: none; }
-    .tl-meta a:hover { text-decoration: underline; }
-
-    .tl-grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
-      gap: 8px;
-    }
-    .tl-card {
-      display: flex; align-items: center; gap: 8px; padding: 7px 9px;
-      text-decoration: none; border-radius: 4px; min-width: 0;
-      background: var(--pod-glass);
-      border: 1px solid; border-color: #ffffff #b5b8bc #b5b8bc #ffffff;
-      box-shadow: inset 1px 1px 0 rgba(255,255,255,0.9), 1px 1px 0 rgba(0,0,0,0.12);
-      transition: transform 0.08s, box-shadow 0.12s, border-color 0.12s;
-    }
-    .tl-card:hover {
-      transform: translateY(-1px);
-      box-shadow: inset 1px 1px 0 rgba(255,255,255,0.9), 2px 3px 7px rgba(0,0,0,0.18);
-      border-color: #ffffff var(--pixel-blue) var(--pixel-blue) #ffffff;
-    }
-    .tl-av {
-      width: 34px; height: 34px; border-radius: 50%; flex-shrink: 0;
-      border: 1px solid #b5b8bc; background: #d8dade; object-fit: cover;
-    }
-    .tl-info { display: flex; flex-direction: column; min-width: 0; }
-    .tl-name {
-      font-family: 'VT323', monospace; font-size: 15px; line-height: 1.05;
-      color: var(--text-dark); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-    }
-    .tl-dom {
-      font-family: 'Share Tech Mono', monospace; font-size: 9px; color: var(--pixel-blue);
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-    }
-    .tl-card.tl-me { border-color: #ffffff #c79a3a #c79a3a #ffffff; background: linear-gradient(180deg, rgba(255,250,235,0.92) 0%, rgba(245,238,220,0.92) 100%); }
-    .tl-me .tl-badge { font-family: 'Share Tech Mono', monospace; font-size: 8px; color: #b8860b; letter-spacing: 0.5px; }
 
 
     .xg-page { display: none; }
@@ -1557,7 +1479,7 @@ rgba(216,218,221,0.5) 52%, rgba(200,202,206,0.5) 100%) !important;
     <div class="xg-floating-pane" id="pane-news">
       <div class="xg-pane-header"><span>news.panel/</span><div class="pane-controls"><button type="button" class="pane-btn minimize" onclick="toggleMinimize('pane-news')" title="minimize">_</button><button type="button" class="pane-btn" onclick="closePane('pane-news')" title="close">x</button></div></div>
       <div class="xg-pane-body">
-        <div class="xg-news-item"><span class="xg-news-date">12.30.2026</span><br><a href="#/project/mirage">Mirage</a> is up. a honeypot that recorded over 5.4 million sessions, built with vinayak. also: the site got a terminal, a search and a lot more chrome.</div>
+        <div class="xg-news-item"><span class="xg-news-date">12.30.2026</span><br><a href="#/project/mirage">Mirage</a> is up. a honeypot that recorded over 5.4 million sessions, built with vinayak. also: the site got an art tab, a terminal, a search and a lot more chrome.</div>
         <div class="xg-news-item"><span class="xg-news-date">07.04.2026</span><br>updated webpage ui inspired by karl pawlowicz . hope you guys enjoy</div>
         <div class="xg-news-item"><span class="xg-news-date">06.04.2026</span><br>Released ERP Explorer — interactive BigP3BCI dataset explorer with live scalp topography.</div>
         <div class="xg-news-item"><span class="xg-news-date">04.24.2026</span><br>Launched Oneiric — generative extension of Amalgam. slime mold that dreams synthetic data.</div>
@@ -1599,6 +1521,7 @@ rgba(216,218,221,0.5) 52%, rgba(200,202,206,0.5) 100%) !important;
     <a class="nav-link active" data-page="home" href="#/home">Home</a>
     <a class="nav-link" data-page="research" href="#/research">Research</a>
     <a class="nav-link" data-page="reflections" href="#/reflections">Reflections</a>
+    <a class="nav-link" data-page="art" href="#/art">Art</a>
     <a class="nav-link" href="assets/vang aug.pdf" target="_blank">CV</a>
     <a class="nav-link" data-page="contact" href="#/contact">Contact</a>
     <a class="nav-garden" href="garden/" title="the prism, my blog">
@@ -1618,59 +1541,6 @@ rgba(216,218,221,0.5) 52%, rgba(200,202,206,0.5) 100%) !important;
         <circle cx="21.7" cy="20.7" r="0.6" fill="#7a2e00"/>
       </svg>
       The Prism
-    </a>
-    <a class="nav-link nav-threadlocked" data-page="threadlocked" href="#/threadlocked" title="threadlocked webring — meet some cool people" aria-label="threadlocked webring">
-      <svg xmlns="http://www.w3.org/2000/svg" width="88" height="31" viewBox="0 0 88 31">
-        <defs>
-          <linearGradient id="tl_silver" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#fdfefe"/><stop offset="45%" stop-color="#e7ebee"/>
-            <stop offset="50%" stop-color="#d9dee2"/><stop offset="51%" stop-color="#ccd2d7"/>
-            <stop offset="100%" stop-color="#c1c8ce"/>
-          </linearGradient>
-          <linearGradient id="tl_gloss" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.85"/>
-            <stop offset="100%" stop-color="#ffffff" stop-opacity="0.0"/>
-          </linearGradient>
-          <radialGradient id="tl_earth" cx="36%" cy="30%" r="78%">
-            <stop offset="0%" stop-color="#cfeaff"/><stop offset="40%" stop-color="#3f9fe0"/>
-            <stop offset="100%" stop-color="#16467a"/>
-          </radialGradient>
-          <radialGradient id="tl_shade" cx="35%" cy="30%" r="80%">
-            <stop offset="55%" stop-color="#000022" stop-opacity="0"/>
-            <stop offset="100%" stop-color="#06122a" stop-opacity="0.40"/>
-          </radialGradient>
-          <clipPath id="tl_eclip"><circle cx="15" cy="15.5" r="9"/></clipPath>
-        </defs>
-        <rect x="0.5" y="0.5" width="87" height="30" rx="4" fill="url(#tl_silver)" stroke="#8d959c" stroke-width="1"/>
-        <rect x="1.5" y="1.5" width="85" height="28" rx="3" fill="none" stroke="#ffffff" stroke-width="1" opacity="0.65"/>
-        <rect x="2" y="2" width="84" height="13" rx="3" fill="url(#tl_gloss)"/>
-        <rect x="2" y="2" width="26" height="27" rx="3" fill="#aab2b9" opacity="0.35"/>
-        <line x1="28" y1="4" x2="28" y2="27" stroke="#9aa2a9" stroke-width="0.8"/>
-        <line x1="29" y1="4" x2="29" y2="27" stroke="#ffffff" stroke-width="0.6" opacity="0.6"/>
-        <g>
-          <circle cx="15" cy="15.5" r="9" fill="url(#tl_earth)" stroke="#13335a" stroke-width="0.6"/>
-          <g clip-path="url(#tl_eclip)">
-            <g fill="#54ad5f">
-              <path d="M12.6,8.9 L18.4,9.3 Q20.2,11.2 19.2,13.3 Q18.6,15.2 17.4,17.1 Q16.6,19.1 16.1,21.1 L15.2,22.7 Q14.1,20.6 13.6,18.5 Q13.0,16.4 13.4,14.4 Q12.4,12.4 12.6,10.8 Z"/>
-              <path d="M12.4,9.1 q-1.4,-1.2 -3.0,-0.5 q0.1,1.6 1.2,2.1 q1.2,0.1 1.8,-0.6 z"/>
-              <path d="M18.4,9.5 q2.2,0.4 2.7,2.1 q-1.1,1.0 -2.2,0.4 z"/>
-              <path d="M7.4,14.9 q1.6,-1.1 2.7,0.5 q0.6,2.1 -0.5,4.2 q-1.1,1.6 -2.2,0.5 q-0.6,-2.7 0,-5.2 z"/>
-            </g>
-            <path d="M13.8,12.0 q1.6,-0.4 2.6,1.0 q0.4,1.8 -0.8,3.2 q-1.4,0.6 -2.2,-0.8 q-0.4,-1.8 0.4,-3.4 z" fill="#3f9750" opacity="0.7"/>
-            <ellipse cx="17.7" cy="18.5" rx="0.7" ry="1.4" fill="#54ad5f"/>
-          </g>
-          <circle cx="15" cy="15.5" r="9" fill="url(#tl_shade)"/>
-          <ellipse cx="11.94" cy="11.72" rx="3.6" ry="2.16" fill="#ffffff" opacity="0.55"/>
-        </g>
-        <g font-family="'Share Tech Mono','DejaVu Sans Mono',monospace" font-weight="bold" fill="#2c3640" text-anchor="start">
-          <text x="35" y="14" font-size="9.5" letter-spacing="0.5">thread</text>
-          <text x="35" y="25" font-size="9.5" letter-spacing="0.5">locked</text>
-        </g>
-        <g font-family="'Share Tech Mono','DejaVu Sans Mono',monospace" font-weight="bold" fill="#ffffff" opacity="0.5" text-anchor="start">
-          <text x="35" y="13.4" font-size="9.5" letter-spacing="0.5">thread</text>
-          <text x="35" y="24.4" font-size="9.5" letter-spacing="0.5">locked</text>
-        </g>
-      </svg>
     </a>
   </nav>
 
@@ -2205,6 +2075,55 @@ new forms of human–machine collaboration.
   </div>
 
 
+  <div class="xg-page" id="page-art">
+    <div class="xg-content-panel">
+      <div class="xg-capsule-title">++ art.panel || paintings &amp; fanart</div>
+      <div class="xg-inner-well">
+        <div class="xg-section-title">++ art ||</div>
+        <p class="xg-text" style="margin-bottom:14px;">things i paint when i should probably be doing something else. click one to see it big.</p>
+        <div class="xg-art-row">
+          <figure class="xg-art" style="--r:0.9091">
+            <div class="xg-art-bar">sua in the lake/</div>
+            <button type="button" class="xg-art-open" aria-label="open sua in the lake"><img loading="lazy" decoding="async" src="assets/art-sua-lake.webp" data-full="assets/art-sua-lake-full.webp" data-cap="sua in the lake" width="1000" height="1100" alt="sua in a glowing white dress, one arm raised, sitting in dark water in front of huge trees"></button>
+            <figcaption>a sua fanart i made. i was just imagining her in a lake. ik the posture is kinda haha! but yeah, it turned out great. i didn't have any idea when i started making it. ig that's impressionism for ya!</figcaption>
+          </figure>
+          <figure class="xg-art" style="--r:0.7445">
+            <div class="xg-art-bar">impressions of sua/</div>
+            <button type="button" class="xg-art-open" aria-label="open impressions of sua"><img loading="lazy" decoding="async" src="assets/art-sua-impressions.webp" data-full="assets/art-sua-impressions-full.webp" data-cap="impressions of sua" width="819" height="1100" alt="portrait of sua smiling, dark teal hair and a white headband, with pale flowers on deep blue"></button>
+            <figcaption>another sua art i made, showing my impressions of her! &lt;3</figcaption>
+          </figure>
+        </div>
+        <div class="xg-art-row">
+          <figure class="xg-art" style="--r:1.7378">
+            <div class="xg-art-bar">the final battle/</div>
+            <button type="button" class="xg-art-open" aria-label="open the final battle"><img loading="lazy" decoding="async" src="assets/art-tsaritsa.webp" data-full="assets/art-tsaritsa-full.webp" data-cap="the final battle" width="1100" height="633" alt="the tsaritsa seen from behind holding an ice spear, facing the heavenly principles under rings of light"></button>
+            <figcaption>tsaritsa fighting the heavenly principles in the final battle of genshin 7.3.</figcaption>
+          </figure>
+        </div>
+        <div class="xg-art-row">
+          <figure class="xg-art" style="--r:0.7027">
+            <div class="xg-art-bar">dune III/</div>
+            <button type="button" class="xg-art-open" aria-label="open dune III"><img loading="lazy" decoding="async" src="assets/art-dune.webp" data-full="assets/art-dune-full.webp" data-cap="dune III" width="773" height="1100" alt="a tiny caped figure standing above the open mouth of a giant sandworm in orange dust"></button>
+            <figcaption>a dune artwork i made for the release of dune 3, while my finals were going on. idk why i feel most productive during my finals. i skip studying and do crazy stuff.</figcaption>
+          </figure>
+          <figure class="xg-art" style="--r:0.8418">
+            <div class="xg-art-bar">a scenery at night/</div>
+            <button type="button" class="xg-art-open" aria-label="open a scenery at night"><img loading="lazy" decoding="async" src="assets/art-night-scenery.webp" data-full="assets/art-night-scenery-full.webp" data-cap="a scenery at night" width="926" height="1100" alt="a woman in a pale dress pointing at the moon over a pine forest and a bright blue lake"></button>
+            <figcaption>another artwork i did thinking about a scenery at night, but the character turned out to be sua at the end lol.</figcaption>
+          </figure>
+        </div>
+        <div class="xg-art-row">
+          <figure class="xg-art" style="--r:1.7771">
+            <div class="xg-art-bar">flins/</div>
+            <button type="button" class="xg-art-open" aria-label="open flins"><img loading="lazy" decoding="async" src="assets/art-flins.webp" data-full="assets/art-flins-full.webp" data-cap="flins" width="1100" height="619" alt="flins in black, white and blue ink style, reaching out as lightning runs through two rings"></button>
+            <figcaption>an image i made for a trend. it is flins.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
   <div class="xg-page" id="page-contact">
     <div class="xg-content-panel">
       <div class="xg-capsule-title">++ contact.panel || get in touch</div>
@@ -2227,33 +2146,6 @@ new forms of human–machine collaboration.
           <span class="xg-contact-label">X/</span>
           <a class="xg-contact-val" href="https://x.com/vangax_champ" target="_blank">x.com/vangax_champ</a>
         </div>
-      </div>
-    </div>
-  </div>
-
-
-  <div class="xg-page" id="page-threadlocked">
-    <div class="xg-content-panel">
-      <div class="xg-capsule-title">++ threadlocked.panel || the webring</div>
-      <div class="xg-inner-well">
-        <div class="xg-section-title">++ meet some coole people here  ||</div>
-        <p class="xg-text" style="margin-bottom:14px;">
-          this is <strong>threadlocked</strong> — a webring of personal sites i'm part of.
-          just people building their own little corners of the web. click around, go say hi.
-        </p>
-
-        <div class="tl-ring-nav">
-          <a class="tl-ring-btn" href="https://ring.seggs.lol/redirect?from=devang&amp;dir=prev">&larr; prev site</a>
-          <a class="tl-ring-btn tl-ring-rand" href="https://ring.seggs.lol/random">random site</a>
-          <a class="tl-ring-btn" href="https://ring.seggs.lol/redirect?from=devang&amp;dir=next">next site &rarr;</a>
-        </div>
-
-        <div class="tl-meta">
-          <span id="tl-count">++ loading members ... ||</span>
-          <a href="https://ring.seggs.lol/" target="_blank" rel="noopener">++ view the full ring /</a>
-        </div>
-
-        <div class="tl-grid" id="tl-grid"></div>
       </div>
     </div>
   </div>
@@ -2303,7 +2195,7 @@ new forms of human–machine collaboration.
 
 <div class="xg-find" id="xg-find" role="dialog" aria-modal="true" aria-label="find" hidden>
   <div class="xg-find-box">
-    <div class="xg-find-bar"><span>++ find/</span><input type="search" placeholder="projects, research, reflections" aria-label="search the site" autocomplete="off" spellcheck="false"></div>
+    <div class="xg-find-bar"><span>++ find/</span><input type="search" placeholder="projects, research, reflections, art" aria-label="search the site" autocomplete="off" spellcheck="false"></div>
     <ul class="xg-find-list"></ul>
   </div>
 </div>
@@ -2406,7 +2298,7 @@ new forms of human–machine collaboration.
   }
 
 
-  const PAGES = ['home', 'research', 'reflections', 'contact', 'threadlocked'];
+  const PAGES = ['home', 'research', 'reflections', 'art', 'contact'];
   let currentPage = 'home';
 
   function go(path) {
@@ -4115,91 +4007,6 @@ prediction</pre>
 
 </script>
 
-<script>
-  
-  (function () {
-    var TL_ME = 'devang';
-    var TL_FALLBACK = [
-      {"name":"mukesh","url":"https://0xmukesh.github.io","gh":"0xmukesh"},
-      {"name":"rohith","url":"https://rohith.net","gh":"rv178"},
-      {"name":"namish","url":"https://namishh.com","gh":"namishh"},
-      {"name":"pranav","url":"https://pranavu.dev/","gh":"pranavu-coder"},
-      {"name":"sahil_gulihar","url":"https://sahilgulihar.com","gh":"sahil-gulihar"},
-      {"name":"datavorous","url":"https://datavorous.github.io","gh":"datavorous"},
-      {"name":"nisarga","url":"https://ni5arga.com","gh":"ni5arga"},
-      {"name":"kewkartik","url":"https://kew.edbn.me/","gh":"kewonit"},
-      {"name":"omnimistic","url":"https://omnimistic.github.io","gh":"omnimistic"},
-      {"name":"silicognition","url":"https://silicognition.is-a.dev","gh":"sortira"},
-      {"name":"siddhi","url":"https://sidharthify.tech","gh":"sidharthify"},
-      {"name":"0xn1nja","url":"https://www.0xn1nja.dev","gh":"0xn1nja"},
-      {"name":"natya","url":"https://natya.is-a.dev","gh":"natyavidhan"},
-      {"name":"kanishk","url":"https://kanishkpaul.me","gh":"kanishkpaul"},
-      {"name":"aspizu","url":"https://aspiz.uk","gh":"aspizu"},
-      {"name":"thatmagicalcat","url":"https://thatmagicalcat.pages.dev","gh":"thatmagicalcat"},
-      {"name":"theindiandev","url":"https://margatroid.moe","gh":"daiyosei"},
-      {"name":"bl1nd","url":"https://bl1nd.space","gh":"blindandinsane"},
-      {"name":"div","url":"https://divyanshudhruv.is-a.dev","gh":"divyanshudhruv"},
-      {"name":"anurag","url":"https://anurag.tech","gh":"anuraglol"},
-      {"name":"moofin","url":"https://mooofin.github.io/portfolio/index.html","gh":"mooofin"},
-      {"name":"nolawz","url":"https://nolawz.xyz","gh":"aman333nolawz"},
-      {"name":"ashish","url":"https://ashishh.bearblog.dev","gh":"ashish0kumar"},
-      {"name":"bit2swaz","url":"https://bit2swaz.vercel.app","gh":"bit2swaz"},
-      {"name":"kinetictactic","url":"https://github.com/KineticTactic","gh":"kinetictactic"},
-      {"name":"sarthak","url":"https://sarthaksidhant.com","gh":"Sarthak-Sidhant"},
-      {"name":"seivarya","url":"https://www.seivarya.in","gh":"seivarya"},
-      {"name":"cxinu","url":"https://cxinu.github.io","gh":"cxinu"},
-      {"name":"soulssyntax","url":"https://souls-syntax.github.io/portfolio","gh":"souls-syntax"},
-      {"name":"chiroyce","url":"https://chiroyce.pages.dev","gh":"chiroyce1"},
-      {"name":"tanmoy","url":"https://tnm-yes-anyidea.pages.dev/","gh":"tnm-yes-anyidea"},
-      {"name":"pvs","url":"https://pvsssss.github.io/pvs-does-stuff","gh":"pvsssss"},
-      {"name":"funinkina","url":"https://funinkina.co.in","gh":"funinkina"},
-      {"name":"angad","url":"https://angadbasandrai.github.io","gh":"angadbasandrai"},
-      {"name":"prasheus","url":"https://pandeyps.gitlab.io","gh":"prashantpandeygit"},
-      {"name":"nithitsuki","url":"https://nithitsuki.com","gh":"nithitsuki"},
-      {"name":"ayush","url":"https://ahhyoushh.github.io","gh":"ahhyoushh"},
-      {"name":"Harshvardhan","url":"https://harshvardhan0maurya.github.io/","gh":"harshvardhan0maurya"},
-      {"name":"farhan","url":"https://www.ifarhan.tech/","gh":"farhan291"},
-      {"name":"rylen","url":"https://RylenAnil.xyz","gh":"rylena"},
-      {"name":"chaitanya","url":"https://me.chtnnhfoundation.org","gh":"chtnnh"},
-      {"name":"devang","url":"https://vangax.github.io/","gh":"Vangax"},
-      {"name":"airi","url":"https://zahin-tapadar.vercel.app/","gh":"ZahinTapadar"},
-      {"name":"pratham","url":"https://sadisticbrew.github.io/","gh":"sadisticbrew"}
-    ];
-
-    function tlDomain(u) {
-      try { return new URL(u).hostname.replace(/^www\./, ''); }
-      catch (e) { return String(u || '').replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/\/.*$/, ''); }
-    }
-    function tlEsc(s) {
-      return String(s).replace(/[&<>"']/g, function (c) {
-        return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c];
-      });
-    }
-    function tlRender(list) {
-      var grid = document.getElementById('tl-grid');
-      if (!grid) return;
-      grid.innerHTML = list.map(function (m) {
-        var dom = tlDomain(m.url);
-        var isMe = (m.name === TL_ME);
-        var badge = isMe ? ' <span class="tl-badge">(me)</span>' : '';
-        return '<a class="tl-card' + (isMe ? ' tl-me' : '') + '" href="' + tlEsc(m.url) + '" target="_blank" rel="noopener">'
-          + '<img class="tl-av" loading="lazy" alt="' + tlEsc(m.name) + '" '
-          + 'src="https://avatars.githubusercontent.com/' + tlEsc(m.gh) + '?size=96" '
-          + 'onerror="this.style.visibility=\'hidden\'">'
-          + '<span class="tl-info"><span class="tl-name">' + tlEsc(m.name) + badge + '</span>'
-          + '<span class="tl-dom">' + tlEsc(dom) + '</span></span></a>';
-      }).join('');
-      var c = document.getElementById('tl-count');
-      if (c) c.textContent = '++ ' + list.length + ' members ||';
-    }
-
-    tlRender(TL_FALLBACK);
-    fetch('https://ring.seggs.lol/webring')
-      .then(function (r) { if (!r.ok) throw new Error('no'); return r.json(); })
-      .then(function (data) { if (Array.isArray(data) && data.length) tlRender(data); })
-      .catch(function () {  });
-  })();
-</script>
 <script src="js/mirage.js"></script>
 <script src="js/deck.js"></script>
 <script src="js/chrome.js"></script>

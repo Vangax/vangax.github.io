@@ -136,14 +136,15 @@
     if (index) return index;
     index = [
       ['home', '#/home', 'bio, what i am working on now'], ['research', '#/research', 'interests and timeline'],
-      ['reflections', '#/reflections', 'thoughts and transitions'], ['contact', '#/contact', 'email, github, linkedin, x'],
-      ['threadlocked', '#/threadlocked', 'webring, meet some cool people'], ['the prism', 'garden/', 'the blog'], ['cv', 'assets/vang aug.pdf', 'resume, pdf']
+      ['reflections', '#/reflections', 'thoughts and transitions'], ['art', '#/art', 'paintings and fanart'],
+      ['contact', '#/contact', 'email, github, linkedin, x'], ['the prism', 'garden/', 'the blog'], ['cv', 'assets/vang aug.pdf', 'resume, pdf']
     ].map(function (p) { return { kind: 'page', name: p[0], href: p[1], sub: p[2], text: p[2] }; });
     projectKeys.forEach(function (k, i) {
       index.push({ kind: 'project', key: k, name: allEntries[i].label, href: '#/project/' + k, sub: projectData[k].stack, text: plain(projectData[k].content) });
     });
     $$('.xg-tab-row .xg-tab').forEach(function (t) { index.push({ kind: 'research', name: t.textContent.trim(), href: '#/research/' + t.dataset.tab, sub: 'research timeline', text: $('#research-' + t.dataset.tab).textContent.replace(/\s+/g, ' ') }); });
     $$('.xg-reflect-card').forEach(function (c) { index.push({ kind: 'reflection', name: $('h3', c).textContent, href: '#/reflections', el: c, sub: $('.xg-ref-date', c).textContent, text: c.textContent.replace(/\s+/g, ' ') }); });
+    $$('.xg-art').forEach(function (c) { var im = $('img', c), d = $('figcaption', c).textContent; index.push({ kind: 'art', name: im.dataset.cap, href: '#/art', el: c, sub: d, text: d + ' ' + im.alt }); });
     return index;
   }
   function search(q) {
@@ -191,9 +192,17 @@
   var light = $('#xg-light'), lightImg = $('img', light), shots = [], shot = 0;
   function showShot(i) {
     shot = (i + shots.length) % shots.length;
-    lightImg.src = shots[shot].currentSrc || shots[shot].src; lightImg.alt = shots[shot].alt;
-    $('#xg-light-cap').textContent = shots[shot].alt + ' (' + (shot + 1) + ' of ' + shots.length + ')';
+    lightImg.src = shots[shot].dataset.full || shots[shot].currentSrc || shots[shot].src; lightImg.alt = shots[shot].alt;
+    $('#xg-light-cap').textContent = (shots[shot].dataset.cap || shots[shot].alt) + ' (' + (shot + 1) + ' of ' + shots.length + ')';
   }
+  var lightBack;
+  function closeLight() { light.hidden = true; lightImg.removeAttribute('src'); if (lightBack) lightBack.focus({ preventScroll: true }); lightBack = null; }
+  $$('.xg-art-open').forEach(function (b, i, all) {
+    b.addEventListener('click', function () {
+      shots = all.map(function (x) { return $('img', x); });
+      lightBack = b; light.hidden = false; showShot(i); $('button', light).focus();
+    });
+  });
   $('#drawerBody').addEventListener('click', function (e) {
     if (e.target.tagName !== 'IMG') return;
     shots = $$('img', this).filter(function (im) { return im.style.display !== 'none'; });
@@ -201,7 +210,7 @@
   });
   light.addEventListener('click', function (e) {
     var a = e.target.dataset.act;
-    if (a === 'prev') showShot(shot - 1); else if (a === 'next') showShot(shot + 1); else light.hidden = true;
+    if (a === 'prev') showShot(shot - 1); else if (a === 'next') showShot(shot + 1); else closeLight();
   });
 
   var body = $('#drawerBody');
@@ -216,7 +225,7 @@
     var typing = /^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName);
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); if (find.hidden) openFind(); else closeFind(); return; }
     if (e.key === 'Escape') {
-      if (!find.hidden) closeFind(); else if (!light.hidden) light.hidden = true; else if (!snake) closeDrawer();
+      if (!find.hidden) closeFind(); else if (!light.hidden) closeLight(); else if (!snake) closeDrawer();
       return;
     }
     if (!light.hidden) { if (e.key === 'ArrowLeft') showShot(shot - 1); if (e.key === 'ArrowRight') showShot(shot + 1); return; }
@@ -231,7 +240,7 @@
     String(text).split('\n').forEach(function (t) { var d = document.createElement('div'); d.className = 'ln ' + (cls || ''); d.textContent = t; screen.insertBefore(d, form); });
     screen.scrollTop = screen.scrollHeight;
   }
-  var PAGES = ['home', 'research', 'reflections', 'contact', 'threadlocked'];
+  var PAGES = ['home', 'research', 'reflections', 'art', 'contact'];
   function match(q) {
     q = (q || '').toLowerCase().replace(/[\s.]/g, '');
     if (!q) return -1;
